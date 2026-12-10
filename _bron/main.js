@@ -80,12 +80,20 @@
     golf.textContent = "";
     const wrapper = document.createElement("span");
     wrapper.setAttribute("aria-hidden", "true");
-    const letters = [...tekst].map((teken) => {
-      const s = document.createElement("span");
-      s.className = "letter";
-      s.textContent = teken === " " ? " " : teken;
-      wrapper.appendChild(s);
-      return s;
+    // Letters per woord groeperen, zodat een woord nooit midden in afbreekt
+    const letters = [];
+    tekst.trim().split(/\s+/).forEach((woord, w) => {
+      if (w) wrapper.appendChild(document.createTextNode(" "));
+      const woordSpan = document.createElement("span");
+      woordSpan.className = "woord";
+      [...woord].forEach((teken) => {
+        const s = document.createElement("span");
+        s.className = "letter";
+        s.textContent = teken;
+        woordSpan.appendChild(s);
+        letters.push(s);
+      });
+      wrapper.appendChild(woordSpan);
     });
     golf.appendChild(wrapper);
 

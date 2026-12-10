@@ -74,12 +74,19 @@ const tekst = golf.textContent;
 golf.textContent = "";
 const wrapper = document.createElement("span");
 wrapper.setAttribute("aria-hidden", "true");
-const letters = [...tekst].map((teken) => {
+const letters = [];
+tekst.trim().split(/\s+/).forEach((woord, w) => {
+if (w) wrapper.appendChild(document.createTextNode(" "));
+const woordSpan = document.createElement("span");
+woordSpan.className = "woord";
+[...woord].forEach((teken) => {
 const s = document.createElement("span");
 s.className = "letter";
-s.textContent = teken === " " ? " " : teken;
-wrapper.appendChild(s);
-return s;
+s.textContent = teken;
+woordSpan.appendChild(s);
+letters.push(s);
+});
+wrapper.appendChild(woordSpan);
 });
 golf.appendChild(wrapper);
 let muisX = null, raf = 0, t0 = performance.now(), zichtbaar = false, middens = [];
