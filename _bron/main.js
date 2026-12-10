@@ -176,7 +176,13 @@
   const STAP = 13, MAAT = 11.2, NS = "http://www.w3.org/2000/svg";
 
   // Pas na de eerste weergave opbouwen, zodat de pagina zo snel mogelijk in beeld staat
-  const naEersteBeeld = (fn) => requestAnimationFrame(() => setTimeout(fn, 0));
+  // (met een korte timer als terugval, voor tabbladen die niet tekenen)
+  const naEersteBeeld = (fn) => {
+    let klaar = false;
+    const doe = () => { if (!klaar) { klaar = true; fn(); } };
+    requestAnimationFrame(() => setTimeout(doe, 0));
+    setTimeout(doe, 150);
+  };
 
   mozaieken.forEach((svg) => naEersteBeeld(() => {
     const blokjes = [];
@@ -231,7 +237,7 @@
       const io = new IntersectionObserver(([e]) => {
         if (!e.isIntersecting) return;
         io.disconnect();
-        requestAnimationFrame(bouwOp);
+        naEersteBeeld(bouwOp);
       });
       io.observe(svg);
     }
