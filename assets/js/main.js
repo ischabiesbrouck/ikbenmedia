@@ -70,13 +70,14 @@ addEventListener("scroll", () => zweef.classList.remove("is-zichtbaar"), { passi
 /* ── Footer: letters worden breder en zwaarder rond de muis ── */
 const golf = document.querySelector(".golf");
 if (golf && !minderBeweging) {
-const tekst = golf.textContent;
+const regels = golf.innerHTML.split(/<br\s*\/?>/i).map((r) => r.replace(/<[^>]*>/g, "").trim());
 golf.textContent = "";
 const wrapper = document.createElement("span");
 wrapper.setAttribute("aria-hidden", "true");
 const letters = [];
-tekst.trim().split(/\s+/).forEach((woord, w) => {
-if (w) wrapper.appendChild(document.createTextNode(" "));
+regels.forEach((regel, n) => regel.split(/\s+/).forEach((woord, w) => {
+if (n && !w) wrapper.appendChild(document.createElement("br"));
+else if (w) wrapper.appendChild(document.createTextNode(" "));
 const woordSpan = document.createElement("span");
 woordSpan.className = "woord";
 [...woord].forEach((teken) => {
@@ -87,7 +88,7 @@ woordSpan.appendChild(s);
 letters.push(s);
 });
 wrapper.appendChild(woordSpan);
-});
+}));
 golf.appendChild(wrapper);
 let muisX = null, raf = 0, t0 = performance.now(), zichtbaar = false, middens = [];
 const meet = () => { middens = letters.map((l) => { const r = l.getBoundingClientRect(); return r.left + r.width / 2; }); };

@@ -76,14 +76,16 @@
   /* ── Footer: letters worden breder en zwaarder rond de muis ── */
   const golf = document.querySelector(".golf");
   if (golf && !minderBeweging) {
-    const tekst = golf.textContent;
+    // Vaste regels (de <br> in de HTML), letters per woord gegroepeerd.
+    // Zo verspringt de tekst niet als de letters breder en smaller worden.
+    const regels = golf.innerHTML.split(/<br\s*\/?>/i).map((r) => r.replace(/<[^>]*>/g, "").trim());
     golf.textContent = "";
     const wrapper = document.createElement("span");
     wrapper.setAttribute("aria-hidden", "true");
-    // Letters per woord groeperen, zodat een woord nooit midden in afbreekt
     const letters = [];
-    tekst.trim().split(/\s+/).forEach((woord, w) => {
-      if (w) wrapper.appendChild(document.createTextNode(" "));
+    regels.forEach((regel, n) => regel.split(/\s+/).forEach((woord, w) => {
+      if (n && !w) wrapper.appendChild(document.createElement("br"));
+      else if (w) wrapper.appendChild(document.createTextNode(" "));
       const woordSpan = document.createElement("span");
       woordSpan.className = "woord";
       [...woord].forEach((teken) => {
@@ -94,7 +96,7 @@
         letters.push(s);
       });
       wrapper.appendChild(woordSpan);
-    });
+    }));
     golf.appendChild(wrapper);
 
     let muisX = null, raf = 0, t0 = performance.now(), zichtbaar = false, middens = [];
