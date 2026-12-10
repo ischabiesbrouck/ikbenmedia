@@ -31,13 +31,12 @@
   <link rel="apple-touch-icon" href="{{r}}assets/img/apple-touch-icon.png">
   <link rel="manifest" href="{{r}}site.webmanifest">
 
-  <link rel="preload" href="{{r}}assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="{{r}}assets/fonts/lora-var-italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="{{r}}assets/css/style.css?v={{css_v}}">
+  <link rel="preload" href="{{r}}assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{r}}assets/fonts/lora-cursief.woff2" as="font" type="font/woff2" crossorigin>
+  <style>{{css}}</style>
   <script>document.documentElement.classList.add("js")</script>
-  <script type="application/ld+json">
-{{jsonld}}
-  </script>
+  <script type="speculationrules">{"prerender":[{"where":{"href_matches":"{{pad_basis}}*"},"eagerness":"moderate"}]}</script>
+  <script type="application/ld+json">{{jsonld}}</script>
 </head>
 <body class="{{body_klasse}}">
   <a class="skiplink" href="#inhoud">Direct naar de inhoud</a>
@@ -74,7 +73,10 @@
 
   <footer class="voet">
     <div class="wrap">
-      <a class="golf" href="{{r}}contact/" aria-label="Zullen we kennismaken? Ga naar de contactpagina">Zullen we kennismaken?</a>
+      <div class="voet-cta">
+        <a class="golf" href="{{r}}contact/" aria-label="Zullen we kennismaken? Ga naar de contactpagina">Zullen we kennismaken?</a>
+        <p class="voet-mail"><a href="mailto:info@ikbenmedia.nl">info@ikbenmedia.nl</a></p>
+      </div>
 
       <div class="voet-raster">
         <div class="voet-merk">
@@ -89,6 +91,7 @@
           <h2 class="voet-kop">IkBenMedia</h2>
           <ul>
             <li><a href="{{r}}#werk">Werk</a></li>
+            <li><a href="{{r}}diensten/">Alle diensten</a></li>
             <li><a href="{{r}}over-mij/">Over mij</a></li>
             <li><a href="{{r}}contact/">Contact</a></li>
             <li><a href="{{r}}privacy/">Privacy</a></li>
@@ -108,7 +111,7 @@
 
       <div class="voet-onder">
         <p>&copy; {{jaar}} IkBenMedia, grafisch ontwerp in Haarlem</p>
-        <a href="#inhoud" class="naar-boven">Terug naar boven</a>
+        <a href="#inhoud">Terug naar boven</a>
       </div>
     </div>
   </footer>

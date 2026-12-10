@@ -1,11 +1,17 @@
 #!/usr/bin/env python3
-"""Bouwt de IkBenMedia-website uit de map src/ naar gewone HTML-bestanden.
+"""Bouwt de IkBenMedia-website uit de map _bron/ naar gewone HTML-bestanden.
 
 Gebruik:  python bouw.py
 
 - Teksten staan in _bron/paginas/*.html. Bovenaan elk bestand staat een blok
   <!--meta ... --> met titel, omschrijving en (optioneel) veelgestelde vragen.
 - De opmaak rond elke pagina (header, footer) staat in _bron/opmaak.html.
+- De stijl staat in _bron/stijl.css. Die wordt compact gemaakt en in elke
+  pagina gezet, zodat de browser niet op een los bestand hoeft te wachten.
+- Foto's: zet een origineel in _bron/beelden/, voeg het toe in
+  _bron/beelden.py en draai dat script. In een pagina schrijft u dan
+  <beeld naam="..." alt="..." sizes="..."> en dit script maakt er een
+  <picture> met AVIF en WebP van.
 - Mappen die met _ beginnen, zet GitHub Pages niet online.
 - Koppelt u later een eigen domein, verander dan alleen BASIS_URL hieronder
   en draai het script opnieuw.
@@ -14,13 +20,15 @@ import hashlib
 import html
 import json
 import re
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
+from urllib.parse import urlparse
 
 BASIS_URL = "https://ischabiesbrouck.github.io/ikbenmedia/"
 
 MAP = Path(__file__).resolve().parent
 SRC = MAP / "_bron"
+BEELDEN = json.loads((MAP / "assets" / "img" / "beelden.json").read_text(encoding="utf-8"))
 
 BEDRIJF = {
     "naam": "IkBenMedia",
@@ -52,6 +60,54 @@ DIENSTEN = [
 
 def versie(pad):
     return hashlib.sha1((MAP / pad).read_bytes()).hexdigest()[:8]
+
+
+def compacte_css(css):
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    css = re.sub(r"\s+", " ", css)
+    css = re.sub(r"\s*([{};,>])\s*", r"\1", css)
+    css = re.sub(r":\s+", ":", css)
+    css = css.replace(";}", "}")
+    return css.strip()
+
+
+def compacte_js(js):
+    """Voorzichtig verkleinen: inspringing, lege regels en commentaarregels eruit.
+    Regeleinden blijven staan, zodat de code precies hetzelfde blijft werken."""
+    regels = []
+    for regel in js.splitlines():
+        regel = regel.strip()
+        if not regel or regel.startswith("//"):
+            continue
+        regels.append(regel)
+    return "\n".join(regels) + "\n"
+
+
+def beeld_html(attrs, r):
+    """Maakt van <beeld naam=... alt=... sizes=...> een <picture> met AVIF en WebP."""
+    naam = attrs["naam"]
+    info = BEELDEN[naam]
+    breedtes = info["breedtes"]
+    groot = breedtes[-1]
+    hoog = round(groot / info["verhouding"])
+    sizes = attrs.get("sizes", "100vw")
+
+    def srcset(ext):
+        return ", ".join(f"{r}assets/img/{naam}-{w}.{ext} {w}w" for w in breedtes)
+
+    laden = ' fetchpriority="high"' if attrs.get("laden") == "direct" else ' loading="lazy"'
+    klasse = f' class="{attrs["klasse"]}"' if attrs.get("klasse") else ""
+    return (f'<picture><source type="image/avif" srcset="{srcset("avif")}" sizes="{sizes}">'
+            f'<img{klasse} src="{r}assets/img/{naam}-{groot}.webp" srcset="{srcset("webp")}" '
+            f'sizes="{sizes}" width="{groot}" height="{hoog}" alt="{attrs.get("alt", "")}"'
+            f'{laden} decoding="async"></picture>')
+
+
+BEELD_TAG = re.compile(r"<beeld\s+([^>]*?)\s*/?>")
+
+
+def lees_attrs(tekst):
+    return dict(re.findall(r'([\w-]+)="([^"]*)"', tekst))
 
 
 def lees_pagina(bestand):
@@ -117,20 +173,39 @@ def structured_data(meta, url):
             {"@type": "Country", "name": "Nederland"},
         ],
         "founder": {"@id": b + "#ischa"},
+        "employee": {"@id": b + "#ischa"},
         "knowsAbout": ["Grafisch ontwerp", "Logo-ontwerp", "Huisstijl", "Webdesign",
                        "Social media", "Drukwerk", "Videografie"],
-        "makesOffer": [
-            {"@type": "Offer", "itemOffered": {"@id": b + pad + "#dienst"}} for _, pad in DIENSTEN
-        ],
+        "knowsLanguage": ["nl", "en"],
+        "contactPoint": {
+            "@type": "ContactPoint",
+            "contactType": "customer service",
+            "telephone": BEDRIJF["telefoon"],
+            "email": BEDRIJF["email"],
+            "availableLanguage": ["Dutch", "English"],
+            "areaServed": "NL",
+        },
+        "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+            "name": "Diensten van IkBenMedia",
+            "itemListElement": [
+                {"@type": "Offer", "itemOffered": {"@type": "Service", "name": naam, "url": b + pad}}
+                for naam, pad in DIENSTEN
+            ],
+        },
     }
     persoon = {
         "@type": "Person",
         "@id": b + "#ischa",
         "name": BEDRIJF["eigenaar"],
+        "givenName": "Ischa",
+        "familyName": "Biesbrouck",
         "jobTitle": "Grafisch ontwerper",
         "worksFor": {"@id": b + "#organisatie"},
         "image": b + "assets/img/ischa-portret-854.webp",
         "url": b + "over-mij/",
+        "homeLocation": {"@type": "City", "name": "Haarlem"},
+        "knowsAbout": ["Grafisch ontwerp", "Typografie", "Logo-ontwerp", "Webdesign"],
     }
     website = {
         "@type": "WebSite",
@@ -150,8 +225,28 @@ def structured_data(meta, url):
         "about": {"@id": b + "#organisatie"},
         "inLanguage": "nl-NL",
         "primaryImageOfPage": {"@type": "ImageObject", "url": b + "assets/img/og-ikbenmedia.jpg"},
+        "dateModified": meta["_gewijzigd"],
     }
     graaf = [org, persoon, website, pagina]
+
+    if meta.get("projecten"):
+        graaf.append({
+            "@type": "ItemList",
+            "@id": url + "#werk",
+            "name": "Recent werk van IkBenMedia",
+            "itemListElement": [
+                {"@type": "ListItem", "position": i, "item": {
+                    "@type": "CreativeWork",
+                    "name": p["naam"],
+                    "description": p["omschrijving"],
+                    "genre": p["soort"],
+                    "image": b + f"assets/img/{p['beeld']}-{BEELDEN[p['beeld']]['breedtes'][-1]}.webp",
+                    "creator": {"@id": b + "#ischa"},
+                    "publisher": {"@id": b + "#organisatie"},
+                }}
+                for i, p in enumerate(meta["projecten"], start=1)
+            ],
+        })
 
     if meta.get("kruimels"):
         lijst = [{"@type": "ListItem", "position": 1, "name": "Home", "item": b}]
@@ -187,13 +282,18 @@ def structured_data(meta, url):
         })
 
     return json.dumps({"@context": "https://schema.org", "@graph": graaf},
-                      ensure_ascii=False, indent=1)
+                      ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
 
 def bouw():
     opmaak = (SRC / "opmaak.html").read_text(encoding="utf-8")
-    css_v, js_v = versie("assets/css/style.css"), versie("assets/js/main.js")
-    vandaag = date.today().isoformat()
+    css_bron = compacte_css((SRC / "stijl.css").read_text(encoding="utf-8"))
+    (MAP / "assets" / "js" / "main.js").write_text(
+        compacte_js((SRC / "main.js").read_text(encoding="utf-8")), encoding="utf-8", newline="\n")
+    js_v = versie("assets/js/main.js")
+    pad_basis = urlparse(BASIS_URL).path
+    # De opmaak en stijl gelden voor elke pagina: telt mee voor 'laatst gewijzigd'
+    gedeeld = max((SRC / "opmaak.html").stat().st_mtime, (SRC / "stijl.css").stat().st_mtime)
     sitemap = []
 
     for bestand in sorted((SRC / "paginas").glob("*.html")):
@@ -202,10 +302,13 @@ def bouw():
         is_404 = bestand.stem == "404"
         r = BASIS_URL if is_404 else "../" * pad.count("/")
         url = BASIS_URL + pad
+        meta["_gewijzigd"] = datetime.fromtimestamp(max(bestand.stat().st_mtime, gedeeld)).date().isoformat()
 
         inhoud = meta["inhoud"]
         if meta.get("faq"):
             inhoud = inhoud.replace("{{faq}}", faq_html(meta["faq"]))
+        beelden_op_pagina = [lees_attrs(m.group(1))["naam"] for m in BEELD_TAG.finditer(inhoud)]
+        inhoud = BEELD_TAG.sub(lambda m: beeld_html(lees_attrs(m.group(1)), r), inhoud)
 
         nav = []
         for naam, link, sleutel in NAVIGATIE:
@@ -226,7 +329,8 @@ def bouw():
             "diensten_links": diensten_links,
             "kruimelpad": kruimelpad_html(meta.get("kruimels"), r),
             "body_klasse": meta.get("klasse", ""),
-            "css_v": css_v,
+            "css": css_bron.replace("{{r}}", r),
+            "pad_basis": pad_basis,
             "js_v": js_v,
             "jaar": str(date.today().year),
         }
@@ -242,12 +346,17 @@ def bouw():
         print("gebouwd:", doel.relative_to(MAP))
 
         if not is_404:
-            sitemap.append((url, meta.get("prioriteit", "0.7")))
+            sitemap.append((url, meta["_gewijzigd"], meta.get("prioriteit", "0.7"), beelden_op_pagina))
 
     regels = ['<?xml version="1.0" encoding="UTF-8"?>',
-              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    for url, prio in sitemap:
-        regels.append(f"  <url><loc>{url}</loc><lastmod>{vandaag}</lastmod><priority>{prio}</priority></url>")
+              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+              'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">']
+    for url, gewijzigd, prio, beelden in sorted(sitemap, key=lambda s: -float(s[2])):
+        regels.append(f"  <url><loc>{url}</loc><lastmod>{gewijzigd}</lastmod><priority>{prio}</priority>")
+        for naam in dict.fromkeys(beelden):
+            w = BEELDEN[naam]["breedtes"][-1]
+            regels.append(f"    <image:image><image:loc>{BASIS_URL}assets/img/{naam}-{w}.webp</image:loc></image:image>")
+        regels.append("  </url>")
     regels.append("</urlset>")
     (MAP / "sitemap.xml").write_text("\n".join(regels) + "\n", encoding="utf-8", newline="\n")
     (MAP / "robots.txt").write_text(

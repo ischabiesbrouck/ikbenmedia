@@ -1,0 +1,96 @@
+{
+ "project-legacyjewelry": {
+  "breedtes": [
+   560,
+   820,
+   1080
+  ],
+  "verhouding": 1.0
+ },
+ "project-litewatch": {
+  "breedtes": [
+   480,
+   784
+  ],
+  "verhouding": 1.0
+ },
+ "project-litebox": {
+  "breedtes": [
+   480,
+   960
+  ],
+  "verhouding": 1.0
+ },
+ "ischa-portret": {
+  "breedtes": [
+   480,
+   854
+  ],
+  "verhouding": 0.9203
+ },
+ "dienst-logo": {
+  "breedtes": [
+   400,
+   640
+  ],
+  "verhouding": 0.8
+ },
+ "dienst-huisstijl": {
+  "breedtes": [
+   400,
+   640
+  ],
+  "verhouding": 0.8
+ },
+ "dienst-website": {
+  "breedtes": [
+   234
+  ],
+  "verhouding": 0.8014
+ },
+ "dienst-social": {
+  "breedtes": [
+   400,
+   488
+  ],
+  "verhouding": 0.8
+ },
+ "dienst-drukwerk": {
+  "breedtes": [
+   400,
+   640
+  ],
+  "verhouding": 0.8
+ },
+ "dienst-meer": {
+  "breedtes": [
+   400,
+   640
+  ],
+  "verhouding": 0.8
+ },
+ "relatie-ludovicus": {
+  "breedtes": [
+   400
+  ],
+  "verhouding": 1.0
+ },
+ "relatie-yfc": {
+  "breedtes": [
+   400
+  ],
+  "verhouding": 1.0
+ },
+ "relatie-boztoprak": {
+  "breedtes": [
+   400
+  ],
+  "verhouding": 1.0
+ },
+ "relatie-bisdom": {
+  "breedtes": [
+   400
+  ],
+  "verhouding": 1.0
+ }
+}

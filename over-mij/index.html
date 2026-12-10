@@ -31,167 +31,12 @@
   <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
   <link rel="manifest" href="../site.webmanifest">
 
-  <link rel="preload" href="../assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../assets/fonts/lora-var-italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/css/style.css?v=7cd73f6f">
+  <link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/lora-cursief.woff2" as="font" type="font/woff2" crossorigin>
+  <style>@font-face{font-family:"Archivo";src:url("../assets/fonts/archivo.woff2") format("woff2");font-weight:300 900;font-stretch:75% 125%;font-style:normal;font-display:swap}@font-face{font-family:"Lora";src:url("../assets/fonts/lora-cursief.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}@font-face{font-family:"Archivo terugval";src:local("Arial");size-adjust:102.1%;ascent-override:86%;descent-override:20.6%;line-gap-override:0%}:root{--bg:#0D0D0D;--bg-2:#151516;--bg-3:#1C1C1E;--fg:#F5F5F7;--fg-2:#C7C7CC;--muted:#8E8E93;--lijn:rgba(245,245,247,.13);--lijn-2:rgba(245,245,247,.3);--sans:"Archivo","Archivo terugval","Helvetica Neue",Arial,sans-serif;--serif:"Lora",Georgia,"Times New Roman",serif;--wrap:1440px;--rand:clamp(20px,4vw,56px);--kolom:24px;--kop-h:72px;--ronding:3px;--zacht:cubic-bezier(.22,1,.36,1);color-scheme:dark}*,*::before,*::after{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:calc(var(--kop-h) + 16px)}body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:1.125rem;line-height:1.6;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;overflow-x:clip}img,svg{display:block;max-width:100%}img{height:auto}picture{display:contents}h1,h2,h3,p,ul,ol,dl,dd,figure,blockquote{margin:0}ul,ol{padding:0;list-style:none}button,input,textarea{font:inherit;color:inherit}a{color:inherit}strong{font-weight:650}em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}h1,h2,h3{text-wrap:balance}::selection{background:var(--fg);color:var(--bg)}:focus-visible{outline:2px solid var(--fg);outline-offset:4px;border-radius:2px}.verborgen-svg{position:absolute;width:0;height:0;overflow:hidden}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.skiplink{position:absolute;left:12px;top:-100px;z-index:100;background:var(--fg);color:var(--bg);padding:12px 18px;border-radius:999px;font-weight:600;text-decoration:none}.skiplink:focus{top:12px}main:focus{outline:none}.wrap{width:100%;max-width:var(--wrap);margin-inline:auto;padding-inline:var(--rand)}.label,.held-boven,.werk-soort,.voet-kop,.over-boven,.gegevens dt,.sectie-nr{font-size:.9375rem;font-weight:500;letter-spacing:0;color:var(--muted)}.knoppen{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin-top:36px}.knop{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:0 28px;border-radius:999px;border:1px solid var(--fg);font-weight:550;font-size:1rem;line-height:1.1;text-decoration:none;cursor:pointer;transition:background .3s var(--zacht),color .3s var(--zacht),border-color .3s}.knop::after{content:"";width:8px;height:8px;flex:none;border-top:1.6px solid currentColor;border-right:1.6px solid currentColor;transform:rotate(45deg);transition:transform .4s var(--zacht)}.knop:hover::after{transform:translateX(3px) rotate(45deg)}.knop-vol{background:var(--fg);color:var(--bg)}.knop-vol:hover{background:transparent;color:var(--fg)}.knop-lijn{background:transparent;color:var(--fg);border-color:var(--lijn-2)}.knop-lijn:hover{background:var(--fg);color:var(--bg);border-color:var(--fg)}.knop-klein{min-height:42px;padding:0 20px;font-size:.9375rem}.knop-klein::after{display:none}.knop-breed{width:100%}.pijllink{display:inline-flex;align-items:center;gap:10px;min-height:48px;font-weight:550;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 11px) / 100% 1px no-repeat;transition:background-size .45s var(--zacht)}.pijllink::after{content:"";width:8px;height:8px;border-top:1.6px solid currentColor;border-right:1.6px solid currentColor;transform:rotate(45deg);transition:transform .4s var(--zacht)}.pijllink:hover{background-size:0 1px;background-position:100% calc(100% - 11px)}.pijllink:hover::after{transform:translateX(4px) rotate(45deg)}.pijl-omlaag::after{transform:rotate(135deg)}.pijl-omlaag:hover::after{transform:translateY(3px) rotate(135deg)}.kop{position:sticky;top:0;z-index:50;border-bottom:1px solid transparent;transition:background-color .4s,border-color .4s;view-transition-name:kop}.kop.is-gescrold{background:rgba(13,13,13,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom-color:var(--lijn)}.kop-balk{display:flex;align-items:center;gap:24px;height:var(--kop-h)}.merk{display:inline-flex;align-items:center;gap:12px;text-decoration:none}.merk-teken{width:22px;height:29px;fill:var(--fg);transition:transform .6s var(--zacht)}.merk:hover .merk-teken{transform:rotate(-8deg)}.merk-naam{text-transform:uppercase;letter-spacing:.16em;font-size:.95rem;font-weight:400;font-stretch:110%}.merk-naam b{font-weight:750}.hoofdnav{margin-left:auto;display:flex;align-items:center;gap:32px}.hoofdnav ul{display:flex;gap:28px}.hoofdnav ul a{position:relative;display:inline-block;padding:8px 0;color:var(--fg-2);font-size:1rem;text-decoration:none;transition:color .25s}.hoofdnav ul a::after{content:"";position:absolute;left:0;right:0;bottom:3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s var(--zacht)}.hoofdnav ul a:hover,.hoofdnav ul a[aria-current="page"]{color:var(--fg)}.hoofdnav ul a:hover::after,.hoofdnav ul a[aria-current="page"]::after{transform:scaleX(1);transform-origin:left}.menuknop{display:none;margin-left:auto;align-items:center;gap:12px;min-height:44px;padding:0 4px;background:none;border:0;cursor:pointer;font-size:1rem}.menuknop-streep{position:relative;width:24px;height:1.5px}.menuknop-streep::before,.menuknop-streep::after{content:"";position:absolute;left:0;width:24px;height:1.5px;background:currentColor;transition:transform .4s var(--zacht)}.menuknop-streep::before{transform:translateY(-4px)}.menuknop-streep::after{transform:translateY(4px)}.menuknop[aria-expanded="true"] .menuknop-streep::before{transform:rotate(45deg)}.menuknop[aria-expanded="true"] .menuknop-streep::after{transform:rotate(-45deg)}@media (max-width:880px){.menuknop{display:inline-flex}.hoofdnav{position:fixed;inset:var(--kop-h) 0 0 0;flex-direction:column;align-items:stretch;gap:32px;padding:16px var(--rand) 40px;background:var(--bg);border-top:1px solid var(--lijn);overflow-y:auto;visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .35s var(--zacht),transform .35s var(--zacht),visibility 0s .35s}.hoofdnav.is-open{visibility:visible;opacity:1;transform:none;transition:opacity .35s var(--zacht),transform .35s var(--zacht)}.hoofdnav ul{flex-direction:column;gap:0}.hoofdnav ul li{border-bottom:1px solid var(--lijn)}.hoofdnav ul a{display:block;padding:16px 0;font-size:clamp(2rem,9vw,3rem);font-weight:500;letter-spacing:-.035em;color:var(--fg)}.hoofdnav ul a::after{display:none}.hoofdnav .knop{align-self:flex-start}.menu-open,.menu-open body{overflow:hidden}.menu-open .kop{background:var(--bg)}}.kruimelpad{padding-top:18px;font-size:.9375rem;color:var(--muted)}.kruimelpad ol{display:flex;flex-wrap:wrap}.kruimelpad li + li::before{content:"/";margin:0 10px;color:var(--lijn-2)}.kruimelpad a{text-decoration:none}.kruimelpad a:hover{color:var(--fg);text-decoration:underline;text-underline-offset:3px}.kruimelpad [aria-current]{color:var(--fg-2)}.held{padding:clamp(40px,8vh,104px) 0 clamp(72px,10vw,144px)}.held-raster{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--kolom);row-gap:28px;align-items:end}.held-boven{grid-column:1 / -1;display:flex;align-items:center;gap:14px}.held-boven::before{content:"";width:32px;height:1px;background:var(--muted)}.held-titel{grid-column:1 / -1;font-size:clamp(2.9rem,7.6vw,7.75rem);line-height:.96;letter-spacing:-.045em;font-weight:500;font-stretch:92%}.held-titel em{letter-spacing:-.02em}.held-tekst{grid-column:1 / -1;max-width:34em}.held-intro{font-size:clamp(1.15rem,1.45vw,1.35rem);line-height:1.5;color:var(--fg-2)}.held-logo{grid-column:1 / -1;display:grid;gap:14px;justify-items:start}.mozaiek{width:clamp(150px,34vw,260px);aspect-ratio:284 / 374;height:auto;fill:var(--fg);overflow:visible;touch-action:pan-y}.mozaiek rect{transition:transform .9s var(--zacht),fill .4s;transform-box:fill-box;transform-origin:center}.mozaiek rect.is-dichtbij{fill:var(--muted);transition-duration:.5s,.15s}.mozaiek.is-los rect{transition-duration:1.4s,.4s}.mozaiek.geen-overgang rect{transition:none !important}.js .mozaiek use{opacity:0}.schud{background:none;border:0;padding:8px 0;min-height:44px;cursor:pointer;color:var(--muted);font-size:.9375rem;text-decoration:underline;text-decoration-color:var(--lijn-2);text-underline-offset:5px;transition:color .3s,text-decoration-color .3s}.schud:hover{color:var(--fg);text-decoration-color:var(--fg)}html:not(.js) .schud{display:none}@media (min-width:960px){.held-titel{grid-column:1 / 10;grid-row:2}.held-logo{grid-column:10 / 13;grid-row:2 / 4;justify-items:end;align-self:end}.held-tekst{grid-column:1 / 7;grid-row:3;margin-top:clamp(12px,3vh,40px)}.mozaiek{width:min(100%,250px)}}.held-404 .held-logo{justify-items:start}@media (min-width:960px){.held-404 .held-logo{justify-items:end}}.sectie{padding:clamp(88px,11vw,160px) 0}.sectie-dicht{padding-top:0}.sectie-lijn{border-top:1px solid var(--lijn)}.sectie-later{content-visibility:auto;contain-intrinsic-size:auto 1100px}.sectie-kop{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--kolom);row-gap:16px;align-items:end;margin-bottom:clamp(40px,5vw,72px)}.sectie-kop h2{grid-column:1 / -1;font-size:clamp(2.6rem,6.4vw,6.25rem);line-height:.95;letter-spacing:-.045em;font-weight:500;font-stretch:92%}.sectie-kop p{grid-column:1 / -1;color:var(--fg-2);max-width:28em}.sectie-kop a{color:var(--fg);text-underline-offset:3px}.sectie-nr{grid-column:1 / -1}@media (min-width:900px){.sectie-kop h2{grid-column:1 / 9}.sectie-kop p{grid-column:9 / 13;padding-bottom:.4em}.sectie-kop-smal h2,.sectie-kop-smal p{grid-column:1 / -1}}.werkraster{display:grid;gap:clamp(64px,7vw,112px) var(--kolom)}.werk{display:grid;gap:20px;align-content:start}.werk-beeld{position:relative;overflow:hidden;aspect-ratio:1;border-radius:var(--ronding);background:var(--bg-2)}.werk-beeld-licht{background:var(--fg)}.werk-beeld img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--zacht)}.werk:hover .werk-beeld img{transform:scale(1.03)}.werk-tekst{display:grid;gap:10px;align-content:start}.werk h3{font-size:clamp(1.9rem,3vw,2.75rem);font-weight:500;letter-spacing:-.04em;line-height:1.05}.werk-tekst>p:not(.werk-soort){color:var(--fg-2);max-width:32em}.labels{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.labels li{padding:5px 13px;border:1px solid var(--lijn-2);border-radius:999px;font-size:.875rem;color:var(--fg-2)}@media (min-width:900px){.werkraster{grid-template-columns:repeat(12,minmax(0,1fr))}.werk{grid-column:span 6}.werk-groot{grid-column:1 / -1;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--kolom);align-items:end}.werk-groot .werk-beeld{grid-column:1 / 8}.werk-groot .werk-tekst{grid-column:9 / 13;padding-bottom:8px}}.dienstenlijst{border-top:1px solid var(--lijn)}.dienstenlijst li{border-bottom:1px solid var(--lijn)}.dienstenlijst a{display:grid;align-items:center;grid-template-columns:2.5rem 1fr 24px;gap:4px 16px;padding:clamp(20px,2.4vw,32px) 0;text-decoration:none}.dienstenlijst a::after{content:"";grid-column:3;grid-row:1;justify-self:end;width:12px;height:12px;border-top:1.6px solid currentColor;border-right:1.6px solid currentColor;transform:rotate(45deg);transition:transform .45s var(--zacht)}.dl-nr{grid-row:1 / span 2;align-self:start;padding-top:.85em;color:var(--muted);font-size:.9375rem;font-variant-numeric:tabular-nums}.dl-naam{font-size:clamp(2rem,5vw,4.5rem);font-weight:500;letter-spacing:-.045em;line-height:1.02;transition:transform .6s var(--zacht),color .3s}.dl-uitleg{grid-column:2;color:var(--muted);font-size:1rem}.dienstenlijst:hover .dl-naam{color:#58585C}.dienstenlijst a:hover .dl-naam,.dienstenlijst a:focus-visible .dl-naam{color:var(--fg);transform:translateX(12px)}.dienstenlijst a:hover::after{transform:translateX(5px) rotate(45deg)}.dienstenlijst a:focus-visible{outline-offset:-2px}.onder-lijst{margin-top:28px}@media (min-width:900px){.dienstenlijst a{grid-template-columns:8.33% minmax(0,1fr) minmax(240px,28%) 32px}.dl-nr{grid-row:1;align-self:center;padding:0}.dl-uitleg{grid-column:3;grid-row:1}.dienstenlijst a::after{grid-column:4}}.zweefbeeld{position:fixed;left:0;top:0;z-index:40;width:220px;aspect-ratio:4 / 5;border-radius:var(--ronding);overflow:hidden;pointer-events:none;opacity:0;transform:translate3d(-50%,-50%,0) scale(.9);transition:opacity .3s,transform .45s var(--zacht)}.zweefbeeld img{width:100%;height:100%;object-fit:cover}.zweefbeeld.is-zichtbaar{opacity:1;transform:translate3d(-50%,-50%,0) scale(1)}@media (hover:none),(max-width:899px){.zweefbeeld{display:none}}.stappen{display:grid;gap:0 var(--kolom);counter-reset:stap}.stappen li{counter-increment:stap;display:grid;gap:10px;align-content:start;padding:26px 0 36px;border-top:1px solid var(--lijn-2)}.stappen li::before{content:counter(stap);font-family:var(--serif);font-style:italic;font-size:clamp(3rem,5vw,4.25rem);line-height:1;color:var(--muted);margin-bottom:18px}.stappen h3{font-size:1.6rem;font-weight:500;letter-spacing:-.03em;line-height:1.15}.stappen p{color:var(--fg-2);font-size:1.0625rem;max-width:22em}@media (min-width:640px){.stappen{grid-template-columns:repeat(2,1fr)}}@media (min-width:1040px){.stappen{grid-template-columns:repeat(4,1fr)}}.marketing{margin-top:clamp(56px,7vw,104px);padding-top:32px;border-top:1px solid var(--lijn);display:grid;gap:18px;align-items:center}.marketing h3{font-size:clamp(2.2rem,4.4vw,3.75rem);font-weight:500;letter-spacing:-.04em;line-height:1}.marketing p{color:var(--fg-2);max-width:30em}.marketing .knop{justify-self:start}@media (min-width:960px){.marketing{grid-template-columns:5fr 5fr 2fr;gap:var(--kolom)}.marketing .knop{justify-self:end}}.licht{--fg:#0D0D0D;--fg-2:#2C2C2E;--muted:#636366;--lijn:rgba(13,13,13,.14);--lijn-2:rgba(13,13,13,.32);background:#F5F5F7;color:var(--fg);color-scheme:light}.licht ::selection{background:#0D0D0D;color:#F5F5F7}.over-raster{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--kolom);row-gap:36px}.over-tekst{grid-column:1 / -1}.over-boven{margin-bottom:18px}.over-tekst h2{font-size:clamp(3.4rem,8.6vw,8.5rem);line-height:.88;letter-spacing:-.055em;font-weight:500;font-stretch:90%}.over-rol{margin-top:22px;color:var(--muted);font-size:1rem}.over-tekst .lopende-tekst{margin-top:clamp(32px,4vw,56px)}.over-tekst .pijllink{margin-top:24px}.over-foto{grid-column:1 / -1;overflow:hidden;border-radius:var(--ronding);background:#111}.over-foto img{width:100%}@media (min-width:900px){.over-tekst{grid-column:1 / 7}.over-foto{grid-column:8 / 13;align-self:start;position:sticky;top:calc(var(--kop-h) + 24px)}}.waarom{margin-top:clamp(72px,9vw,128px);display:grid;border-top:1px solid var(--fg)}.waarom li{padding:26px 0 30px;border-bottom:1px solid var(--lijn);display:grid;gap:8px}.waarom h3{font-size:clamp(1.5rem,2.2vw,1.9rem);font-weight:500;letter-spacing:-.035em;line-height:1.1}.waarom p{color:var(--fg-2);max-width:28em}@media (min-width:900px){.waarom{grid-template-columns:repeat(3,1fr);column-gap:var(--kolom)}.waarom li{border-bottom:0;padding-right:24px}}.lopende-tekst{max-width:38em;color:var(--fg-2)}.lopende-tekst>* + *{margin-top:1em}.lopende-tekst h2{margin-top:2em;color:var(--fg);font-size:clamp(1.6rem,2.6vw,2.25rem);font-weight:500;letter-spacing:-.03em;line-height:1.15}.lopende-tekst h2 + p,.lopende-tekst h2 + ol,.lopende-tekst h2 + ul{margin-top:.7em}.groot{font-size:clamp(1.3rem,2vw,1.65rem);line-height:1.4;color:var(--fg);letter-spacing:-.012em}.lopende-tekst a,.faq a,.klein a,.tip a,.formulier a{color:var(--fg);text-decoration-thickness:1px;text-underline-offset:3px}.lopende-tekst .knoppen{margin-top:40px}.genummerd{counter-reset:nr;display:grid;gap:14px}.genummerd li{counter-increment:nr;position:relative;padding-left:44px}.genummerd li::before{content:counter(nr);position:absolute;left:0;top:-.1em;font-family:var(--serif);font-style:italic;font-size:1.5rem;line-height:1.3;color:var(--muted)}.genummerd strong{color:var(--fg)}.vinklijst{display:grid;gap:10px}.vinklijst li{position:relative;padding-left:26px}.vinklijst li::before{content:"";position:absolute;left:0;top:.78em;width:12px;height:1px;background:currentColor}.klein{font-size:.9375rem;color:var(--muted)}.relaties{display:grid;gap:48px var(--kolom);grid-template-columns:1fr}@media (min-width:560px){.relaties{grid-template-columns:repeat(2,1fr)}}@media (min-width:1040px){.relaties{grid-template-columns:repeat(4,1fr)}}.relatie-beeld{aspect-ratio:1;overflow:hidden;border-radius:var(--ronding);background:#000}.relatie-beeld img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05) brightness(.85);transition:filter .7s var(--zacht),transform 1s var(--zacht)}.relatie-beeld-wapen img{object-fit:contain;transform:scale(1.45)}.relaties li:hover .relatie-beeld img{filter:none;transform:scale(1.03)}.relaties li:hover .relatie-beeld-wapen img{transform:scale(1.52)}.relaties h3{font-size:1.3rem;font-weight:550;letter-spacing:-.02em;margin:18px 0 6px;line-height:1.2}.relaties p{color:var(--muted);font-size:1rem}.vragen-raster{display:grid;gap:0 var(--kolom)}@media (min-width:960px){.vragen-raster{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}}.faq{border-top:1px solid var(--lijn-2)}.faq-item{border-bottom:1px solid var(--lijn)}.faq-item summary{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:24px 0;cursor:pointer;list-style:none;font-size:clamp(1.2rem,1.7vw,1.45rem);font-weight:500;letter-spacing:-.02em;line-height:1.3}.faq-item summary::-webkit-details-marker{display:none}.faq-icoon{position:relative;flex:none;width:20px;height:20px}.faq-icoon::before,.faq-icoon::after{content:"";position:absolute;left:0;right:0;top:9px;height:1.5px;background:currentColor;transition:transform .45s var(--zacht)}.faq-icoon::after{transform:rotate(90deg)}.faq-item[open] .faq-icoon::after{transform:rotate(0deg)}.faq-antwoord{padding:0 48px 28px 0;color:var(--fg-2);max-width:38em}@supports (interpolate-size:allow-keywords){:root{interpolate-size:allow-keywords}.faq-item::details-content{block-size:0;overflow:hidden;transition:block-size .45s var(--zacht),content-visibility .45s allow-discrete}.faq-item[open]::details-content{block-size:auto}}.dienst-kop{padding-top:clamp(36px,6vw,80px);padding-bottom:clamp(56px,7vw,96px)}.dienst-kop .held-boven,.over-kop .held-boven,.contact-info .held-boven,.smalle-pagina .held-boven{margin-bottom:22px}.dienst-kop h1,.over-kop h1,.smalle-pagina h1,.contact-info h1{font-size:clamp(2.9rem,7.6vw,7.25rem);font-weight:500;font-stretch:92%;line-height:.95;letter-spacing:-.045em;max-width:11em}.dienst-intro{margin-top:26px;max-width:32em;font-size:clamp(1.2rem,1.8vw,1.45rem);line-height:1.5;color:var(--fg-2)}.dienst-raster{display:grid;gap:56px;border-top:1px solid var(--lijn);padding-top:clamp(48px,6vw,80px);padding-bottom:clamp(88px,10vw,136px)}.dienst-raster .lopende-tekst>h2:first-child{margin-top:0}.dienst-zij{display:grid;gap:24px;align-content:start}.dienst-beeld{width:100%;aspect-ratio:4 / 5;object-fit:cover;border-radius:var(--ronding)}.kader{padding-top:22px;border-top:1px solid var(--fg)}.kader h2{font-size:1.35rem;font-weight:550;letter-spacing:-.02em;margin-bottom:14px}.kader .vinklijst{color:var(--fg-2)}@media (min-width:960px){.dienst-raster{grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(48px,7vw,112px)}.dienst-zij{position:sticky;top:calc(var(--kop-h) + 28px)}}.andere-diensten{border-top:1px solid var(--lijn);padding-top:clamp(64px,8vw,104px);padding-bottom:clamp(88px,10vw,136px)}.andere-diensten h2{font-size:clamp(1.8rem,3vw,2.6rem);font-weight:500;letter-spacing:-.035em;margin-bottom:24px}.andere-diensten ul{display:flex;flex-wrap:wrap;gap:10px}.andere-diensten a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border:1px solid var(--lijn-2);border-radius:999px;text-decoration:none;transition:background .3s,color .3s,border-color .3s}.andere-diensten a:hover{background:var(--fg);color:var(--bg);border-color:var(--fg)}.dienstkaarten{display:grid;gap:56px var(--kolom);border-top:1px solid var(--lijn);padding-top:clamp(48px,6vw,80px);padding-bottom:clamp(88px,10vw,136px)}@media (min-width:640px){.dienstkaarten{grid-template-columns:repeat(2,1fr)}}@media (min-width:1040px){.dienstkaarten{grid-template-columns:repeat(3,1fr)}}.dienstkaarten a{display:block;text-decoration:none}.dienstkaarten img{width:100%;aspect-ratio:4 / 5;object-fit:cover;border-radius:var(--ronding);filter:grayscale(.5) brightness(.9);transition:transform 1s var(--zacht),filter .6s}.dienstkaarten a:hover img{filter:none}.dienstkaarten h2{margin:20px 0 6px;font-size:clamp(1.6rem,2.4vw,2.1rem);font-weight:500;letter-spacing:-.035em;line-height:1.1}.dienstkaarten h2::after{content:"";display:inline-block;width:10px;height:10px;margin-left:12px;vertical-align:.18em;border-top:1.6px solid currentColor;border-right:1.6px solid currentColor;transform:rotate(45deg);transition:transform .4s var(--zacht)}.dienstkaarten a:hover h2::after{transform:translateX(5px) rotate(45deg)}.dienstkaarten p{color:var(--muted)}.over-pagina{display:grid;gap:40px 56px;padding-top:clamp(36px,6vw,80px);padding-bottom:clamp(88px,10vw,136px)}.over-foto-groot{align-self:start}@media (min-width:960px){.over-pagina{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.over-kop{grid-column:1 / -1}.over-verhaal{grid-column:1;grid-row:2}.over-foto-groot{grid-column:2;grid-row:2;position:sticky;top:calc(var(--kop-h) + 28px)}}.smalle-pagina{padding-top:clamp(36px,6vw,80px);padding-bottom:clamp(88px,10vw,136px)}.smalle-pagina h1{margin-bottom:32px}.contact-raster{display:grid;gap:56px;padding-top:clamp(36px,6vw,80px);padding-bottom:clamp(88px,10vw,136px)}@media (min-width:1000px){.contact-raster{grid-template-columns:1fr 1fr;gap:clamp(48px,6vw,96px)}}.contact-info h1{font-size:clamp(2.75rem,6.2vw,6rem)}.gegevens{margin-top:40px;border-top:1px solid var(--fg)}.gegevens>div{display:grid;gap:4px 24px;padding:18px 0;border-bottom:1px solid var(--lijn)}@media (min-width:520px){.gegevens>div{grid-template-columns:10em 1fr;align-items:baseline}}.gegevens dd{font-size:1.25rem}.gegevens a{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100% / 0 1px no-repeat;transition:background-size .45s var(--zacht)}.gegevens a:hover{background-size:100% 1px}.tip{margin-top:40px;padding-top:22px;border-top:1px solid var(--lijn);color:var(--fg-2)}.tip h2{font-size:1.15rem;font-weight:550;color:var(--fg);margin-bottom:10px}.tip ul{display:grid;gap:6px}.tip li{position:relative;padding-left:24px}.tip li::before{content:"";position:absolute;left:0;top:.8em;width:12px;height:1px;background:currentColor}.formulier{display:grid;gap:24px;align-content:start;padding:clamp(24px,3vw,44px);background:var(--bg-2);border:1px solid var(--lijn);border-radius:var(--ronding)}.formulier h2{font-size:clamp(1.75rem,2.6vw,2.25rem);font-weight:500;letter-spacing:-.035em;line-height:1.1}.formulier-uitleg{color:var(--muted);margin-top:-12px;font-size:1rem}.veld{display:grid;gap:8px;border:0;padding:0;margin:0;min-width:0}.veld label,.veld legend{font-size:1rem;color:var(--fg-2);padding:0;margin-bottom:6px}.optioneel{color:var(--muted)}.veld input[type="text"],.veld input[type="email"],.veld input[type="tel"],.veld textarea{width:100%;min-height:52px;padding:13px 16px;background:var(--bg);color:var(--fg);border:1px solid var(--lijn-2);border-radius:var(--ronding);font-size:1.05rem;transition:border-color .25s}.veld textarea{resize:vertical;min-height:150px}.veld input:hover,.veld textarea:hover{border-color:var(--fg-2)}.veld input:focus,.veld textarea:focus{outline:none;border-color:var(--fg)}.veld [aria-invalid="true"]{border-color:#FF8A80}.hint{font-size:.9375rem;color:var(--muted)}.fout{font-size:.95rem;color:#FF8A80}.keuzes{display:flex;flex-wrap:wrap;gap:8px}.keuze{position:relative;cursor:pointer}.keuze input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}.keuze span{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--lijn-2);border-radius:999px;font-size:.95rem;color:var(--fg-2);transition:background .25s,color .25s,border-color .25s}.keuze:hover span{border-color:var(--fg)}.keuze input:checked + span{background:var(--fg);color:var(--bg);border-color:var(--fg)}.keuze input:focus-visible + span{outline:2px solid var(--fg);outline-offset:3px}.formulier-status:empty{display:none}.formulier-status{padding:14px 18px;border-radius:var(--ronding);border:1px solid var(--lijn-2);color:var(--fg)}.voet{border-top:1px solid var(--lijn);padding:clamp(80px,10vw,144px) 0 28px;overflow:hidden}.voet-cta{display:grid;gap:28px;padding-bottom:clamp(56px,6vw,88px);border-bottom:1px solid var(--lijn)}.golf{display:block;text-decoration:none;color:var(--fg);font-size:clamp(2.6rem,8.4vw,8.5rem);font-weight:500;font-stretch:92%;line-height:1;letter-spacing:-.04em}.golf .letter{display:inline-block}.voet-mail{font-size:clamp(1.25rem,2.2vw,1.75rem);letter-spacing:-.02em}.voet-mail a{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100% / 100% 1px no-repeat;transition:background-size .45s var(--zacht)}.voet-mail a:hover{background-size:0 1px;background-position:100% 100%}.voet-raster{display:grid;gap:40px var(--kolom);padding:clamp(48px,6vw,72px) 0;grid-template-columns:repeat(2,minmax(0,1fr))}.voet-merk{grid-column:1 / -1}.voet-teken{width:40px;height:53px;fill:var(--fg);margin-bottom:20px}.voet-merk p{font-size:1.4rem;line-height:1.25;letter-spacing:-.02em}.voet-kop{margin-bottom:14px}.voet ul{display:grid;gap:6px}.voet a{color:var(--fg-2);transition:color .25s}.voet ul a,.voet address a{text-decoration:none}.voet a:hover{color:var(--fg)}.voet address{font-style:normal;color:var(--fg-2);line-height:1.8}@media (min-width:900px){.voet-cta{grid-template-columns:1fr auto;align-items:end}.voet-raster{grid-template-columns:2fr 1fr 1fr 1fr}.voet-merk{grid-column:auto}}.voet-onder{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid var(--lijn);padding-top:22px;font-size:.9375rem;color:var(--muted)}.voet-onder a{color:var(--muted);text-underline-offset:4px}.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .9s var(--zacht),transform .9s var(--zacht);transition-delay:var(--vertraging,0s)}.js .reveal.is-in{opacity:1;transform:none}@view-transition{navigation:auto}::view-transition-old(root){animation:.2s var(--zacht) both vt-weg}::view-transition-new(root){animation:.45s var(--zacht) both vt-in}@keyframes vt-weg{to{opacity:0}}@keyframes vt-in{from{opacity:0;transform:translateY(12px)}}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none !important;transition-duration:.01ms !important;transition-delay:0s !important}.js .reveal{opacity:1;transform:none}}@media print{.kop,.voet,.held-logo,.knoppen,.andere-diensten,.zweefbeeld{display:none}body{background:#fff;color:#000}}</style>
   <script>document.documentElement.classList.add("js")</script>
-  <script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@graph": [
-  {
-   "@type": "ProfessionalService",
-   "@id": "https://ischabiesbrouck.github.io/ikbenmedia/#organisatie",
-   "name": "IkBenMedia",
-   "alternateName": "IkBenMedia Intelligent Ontwerp",
-   "description": "Grafisch ontwerpbureau in Haarlem voor logo-ontwerp, huisstijl, websites, social media, drukwerk en videografie.",
-   "slogan": "Projecten met een verhaal, ontwerp met een ziel.",
-   "url": "https://ischabiesbrouck.github.io/ikbenmedia/",
-   "logo": {
-    "@type": "ImageObject",
-    "url": "https://ischabiesbrouck.github.io/ikbenmedia/assets/img/logo-512.png",
-    "width": 512,
-    "height": 512
-   },
-   "image": "https://ischabiesbrouck.github.io/ikbenmedia/assets/img/og-ikbenmedia.jpg",
-   "email": "info@ikbenmedia.nl",
-   "telephone": "+31628351290",
-   "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Rijnstraat 129",
-    "postalCode": "2025 RR",
-    "addressLocality": "Haarlem",
-    "addressRegion": "Noord-Holland",
-    "addressCountry": "NL"
-   },
-   "areaServed": [
-    {
-     "@type": "City",
-     "name": "Haarlem"
-    },
-    {
-     "@type": "AdministrativeArea",
-     "name": "Noord-Holland"
-    },
-    {
-     "@type": "Country",
-     "name": "Nederland"
-    }
-   ],
-   "founder": {
-    "@id": "https://ischabiesbrouck.github.io/ikbenmedia/#ischa"
-   },
-   "knowsAbout": [
-    "Grafisch ontwerp",
-    "Logo-ontwerp",
-    "Huisstijl",
-    "Webdesign",
-    "Social media",
-    "Drukwerk",
-    "Videografie"
-   ],
-   "makesOffer": [
-    {
-     "@type": "Offer",
-     "itemOffered": {
-      "@id": "https://ischabiesbrouck.github.io/ikbenmedia/diensten/logo-ontwerp/#dienst"
-     }
-    },
-    {
-     "@type": "Offer",
-     "itemOffered": {
-      "@id": "https://ischabiesbrouck.github.io/ikbenmedia/diensten/huisstijl/#dienst"
-     }
-    },
-    {
-     "@type": "Offer",
-     "itemOffered": {
-      "@id": "https://ischabiesbrouck.github.io/ikbenmedia/diensten/website-laten-maken/#dienst"
-     }
-    },
-    {
-     "@type": "Offer",
-     "itemOffered": {
-      "@id": "https://ischabiesbrouck.github.io/ikbenmedia/diensten/social-media/#dienst"
-     }
-    },
-    {
-     "@type": "Offer",
-     "itemOffered": {
-      "@id": "https://ischabiesbrouck.github.io/ikbenmedia/diensten/drukwerk/#dienst"
-     }
-    },
-    {
-     "@type": "Offer",
-     "itemOffered": {
-      "@id": "https://ischabiesbrouck.github.io/ikbenmedia/diensten/videografie-en-advies/#dienst"
-     }
-    }
-   ]
-  },
-  {
-   "@type": "Person",
-   "@id": "https://ischabiesbrouck.github.io/ikbenmedia/#ischa",
-   "name": "Ischa Biesbrouck",
-   "jobTitle": "Grafisch ontwerper",
-   "worksFor": {
-    "@id": "https://ischabiesbrouck.github.io/ikbenmedia/#organisatie"
-   },
-   "image": "https://ischabiesbrouck.github.io/ikbenmedia/assets/img/ischa-portret-854.webp",
-   "url": "https://ischabiesbrouck.github.io/ikbenmedia/over-mij/"
-  },
-  {
-   "@type": "WebSite",
-   "@id": "https://ischabiesbrouck.github.io/ikbenmedia/#website",
-   "url": "https://ischabiesbrouck.github.io/ikbenmedia/",
-   "name": "IkBenMedia",
-   "inLanguage": "nl-NL",
-   "publisher": {
-    "@id": "https://ischabiesbrouck.github.io/ikbenmedia/#organisatie"
-   }
-  },
-  {
-   "@type": "AboutPage",
-   "@id": "https://ischabiesbrouck.github.io/ikbenmedia/over-mij/#webpagina",
-   "url": "https://ischabiesbrouck.github.io/ikbenmedia/over-mij/",
-   "name": "Over Ischa Biesbrouck, grafisch ontwerper | IkBenMedia",
-   "description": "Maak kennis met Ischa Biesbrouck, oprichter van IkBenMedia. Grafisch ontwerper in Haarlem die chaos ordent tot heldere logo's, huisstijlen en websites.",
-   "isPartOf": {
-    "@id": "https://ischabiesbrouck.github.io/ikbenmedia/#website"
-   },
-   "about": {
-    "@id": "https://ischabiesbrouck.github.io/ikbenmedia/#organisatie"
-   },
-   "inLanguage": "nl-NL",
-   "primaryImageOfPage": {
-    "@type": "ImageObject",
-    "url": "https://ischabiesbrouck.github.io/ikbenmedia/assets/img/og-ikbenmedia.jpg"
-   },
-   "breadcrumb": {
-    "@id": "https://ischabiesbrouck.github.io/ikbenmedia/over-mij/#kruimelpad"
-   }
-  },
-  {
-   "@type": "BreadcrumbList",
-   "@id": "https://ischabiesbrouck.github.io/ikbenmedia/over-mij/#kruimelpad",
-   "itemListElement": [
-    {
-     "@type": "ListItem",
-     "position": 1,
-     "name": "Home",
-     "item": "https://ischabiesbrouck.github.io/ikbenmedia/"
-    },
-    {
-     "@type": "ListItem",
-     "position": 2,
-     "name": "Over mij",
-     "item": "https://ischabiesbrouck.github.io/ikbenmedia/over-mij/"
-    }
-   ]
-  }
- ]
-}
-  </script>
+  <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/ikbenmedia/*"},"eagerness":"moderate"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfessionalService","@id":"https://ischabiesbrouck.github.io/ikbenmedia/#organisatie","name":"IkBenMedia","alternateName":"IkBenMedia Intelligent Ontwerp","description":"Grafisch ontwerpbureau in Haarlem voor logo-ontwerp, huisstijl, websites, social media, drukwerk en videografie.","slogan":"Projecten met een verhaal, ontwerp met een ziel.","url":"https://ischabiesbrouck.github.io/ikbenmedia/","logo":{"@type":"ImageObject","url":"https://ischabiesbrouck.github.io/ikbenmedia/assets/img/logo-512.png","width":512,"height":512},"image":"https://ischabiesbrouck.github.io/ikbenmedia/assets/img/og-ikbenmedia.jpg","email":"info@ikbenmedia.nl","telephone":"+31628351290","address":{"@type":"PostalAddress","streetAddress":"Rijnstraat 129","postalCode":"2025 RR","addressLocality":"Haarlem","addressRegion":"Noord-Holland","addressCountry":"NL"},"areaServed":[{"@type":"City","name":"Haarlem"},{"@type":"AdministrativeArea","name":"Noord-Holland"},{"@type":"Country","name":"Nederland"}],"founder":{"@id":"https://ischabiesbrouck.github.io/ikbenmedia/#ischa"},"employee":{"@id":"https://ischabiesbrouck.github.io/ikbenmedia/#ischa"},"knowsAbout":["Grafisch ontwerp","Logo-ontwerp","Huisstijl","Webdesign","Social media","Drukwerk","Videografie"],"knowsLanguage":["nl","en"],"contactPoint":{"@type":"ContactPoint","contactType":"customer service","telephone":"+31628351290","email":"info@ikbenmedia.nl","availableLanguage":["Dutch","English"],"areaServed":"NL"},"hasOfferCatalog":{"@type":"OfferCatalog","name":"Diensten van IkBenMedia","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Logo-ontwerp","url":"https://ischabiesbrouck.github.io/ikbenmedia/diensten/logo-ontwerp/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Huisstijl","url":"https://ischabiesbrouck.github.io/ikbenmedia/diensten/huisstijl/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Website laten maken","url":"https://ischabiesbrouck.github.io/ikbenmedia/diensten/website-laten-maken/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Social media","url":"https://ischabiesbrouck.github.io/ikbenmedia/diensten/social-media/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Drukwerk","url":"https://ischabiesbrouck.github.io/ikbenmedia/diensten/drukwerk/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Videografie en advies","url":"https://ischabiesbrouck.github.io/ikbenmedia/diensten/videografie-en-advies/"}}]}},{"@type":"Person","@id":"https://ischabiesbrouck.github.io/ikbenmedia/#ischa","name":"Ischa Biesbrouck","givenName":"Ischa","familyName":"Biesbrouck","jobTitle":"Grafisch ontwerper","worksFor":{"@id":"https://ischabiesbrouck.github.io/ikbenmedia/#organisatie"},"image":"https://ischabiesbrouck.github.io/ikbenmedia/assets/img/ischa-portret-854.webp","url":"https://ischabiesbrouck.github.io/ikbenmedia/over-mij/","homeLocation":{"@type":"City","name":"Haarlem"},"knowsAbout":["Grafisch ontwerp","Typografie","Logo-ontwerp","Webdesign"]},{"@type":"WebSite","@id":"https://ischabiesbrouck.github.io/ikbenmedia/#website","url":"https://ischabiesbrouck.github.io/ikbenmedia/","name":"IkBenMedia","inLanguage":"nl-NL","publisher":{"@id":"https://ischabiesbrouck.github.io/ikbenmedia/#organisatie"}},{"@type":"AboutPage","@id":"https://ischabiesbrouck.github.io/ikbenmedia/over-mij/#webpagina","url":"https://ischabiesbrouck.github.io/ikbenmedia/over-mij/","name":"Over Ischa Biesbrouck, grafisch ontwerper | IkBenMedia","description":"Maak kennis met Ischa Biesbrouck, oprichter van IkBenMedia. Grafisch ontwerper in Haarlem die chaos ordent tot heldere logo's, huisstijlen en websites.","isPartOf":{"@id":"https://ischabiesbrouck.github.io/ikbenmedia/#website"},"about":{"@id":"https://ischabiesbrouck.github.io/ikbenmedia/#organisatie"},"inLanguage":"nl-NL","primaryImageOfPage":{"@type":"ImageObject","url":"https://ischabiesbrouck.github.io/ikbenmedia/assets/img/og-ikbenmedia.jpg"},"dateModified":"2026-12-10","breadcrumb":{"@id":"https://ischabiesbrouck.github.io/ikbenmedia/over-mij/#kruimelpad"}},{"@type":"BreadcrumbList","@id":"https://ischabiesbrouck.github.io/ikbenmedia/over-mij/#kruimelpad","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ischabiesbrouck.github.io/ikbenmedia/"},{"@type":"ListItem","position":2,"name":"Over mij","item":"https://ischabiesbrouck.github.io/ikbenmedia/over-mij/"}]}]}</script>
 </head>
 <body class="">
   <a class="skiplink" href="#inhoud">Direct naar de inhoud</a>
@@ -231,10 +76,7 @@
   </header>
 
   <figure class="over-foto over-foto-groot">
-    <img src="../assets/img/ischa-portret-854.webp"
-         srcset="../assets/img/ischa-portret-480.webp 480w, ../assets/img/ischa-portret-854.webp 854w"
-         sizes="(min-width: 900px) 40vw, 100vw"
-         alt="Ischa Biesbrouck kijkt omhoog, zwart-witportret in krijtstreeppak" width="854" height="928" fetchpriority="high" decoding="async">
+    <picture><source type="image/avif" srcset="../assets/img/ischa-portret-480.avif 480w, ../assets/img/ischa-portret-854.avif 854w" sizes="(min-width: 1440px) 560px, (min-width: 960px) 40vw, 100vw"><img src="../assets/img/ischa-portret-854.webp" srcset="../assets/img/ischa-portret-480.webp 480w, ../assets/img/ischa-portret-854.webp 854w" sizes="(min-width: 1440px) 560px, (min-width: 960px) 40vw, 100vw" width="854" height="928" alt="Ischa Biesbrouck kijkt omhoog, zwart-witportret in krijtstreeppak" fetchpriority="high" decoding="async"></picture>
   </figure>
 
   <div class="lopende-tekst over-verhaal">
@@ -263,7 +105,10 @@
 
   <footer class="voet">
     <div class="wrap">
-      <a class="golf" href="../contact/" aria-label="Zullen we kennismaken? Ga naar de contactpagina">Zullen we kennismaken?</a>
+      <div class="voet-cta">
+        <a class="golf" href="../contact/" aria-label="Zullen we kennismaken? Ga naar de contactpagina">Zullen we kennismaken?</a>
+        <p class="voet-mail"><a href="mailto:info@ikbenmedia.nl">info@ikbenmedia.nl</a></p>
+      </div>
 
       <div class="voet-raster">
         <div class="voet-merk">
@@ -278,6 +123,7 @@
           <h2 class="voet-kop">IkBenMedia</h2>
           <ul>
             <li><a href="../#werk">Werk</a></li>
+            <li><a href="../diensten/">Alle diensten</a></li>
             <li><a href="../over-mij/">Over mij</a></li>
             <li><a href="../contact/">Contact</a></li>
             <li><a href="../privacy/">Privacy</a></li>
@@ -297,11 +143,11 @@
 
       <div class="voet-onder">
         <p>&copy; 2026 IkBenMedia, grafisch ontwerp in Haarlem</p>
-        <a href="#inhoud" class="naar-boven">Terug naar boven</a>
+        <a href="#inhoud">Terug naar boven</a>
       </div>
     </div>
   </footer>
 
-  <script src="../assets/js/main.js?v=6ae25437" defer></script>
+  <script src="../assets/js/main.js?v=22d51e90" defer></script>
 </body>
 </html>
