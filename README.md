@@ -48,3 +48,8 @@ python -m http.server 8800
 - De stijl staat compact in elke pagina, pagina's laden alvast als u over een link beweegt
   (speculation rules), en foto's zijn AVIF met WebP als terugval.
 - Het contactformulier opent het e-mailprogramma van de bezoeker (GitHub Pages heeft geen server).
+  Beter voor het aantal aanvragen: maak een gratis formulier aan bij een dienst als Formspree,
+  zet het adres (bijvoorbeeld `https://formspree.io/f/abcdwxyz`) in `FORMULIER_ACTIE` in `bouw.py`
+  en draai `python bouw.py`. Het formulier verstuurt dan direct en toont een bedankmelding.
+- Links naar het formulier kunnen een dienst vooraf aanvinken: `contact/?dienst=huisstijl`
+  (logo, huisstijl, website, social-media, drukwerk, video-advies).
