@@ -82,6 +82,24 @@
         <input id="v-website" name="_honey" type="text" tabindex="-1" autocomplete="off">
       </div>
 
+      <fieldset class="veld menscheck" data-menscheck aria-describedby="fout-mens">
+        <legend>Laatste stap: zet het logo in elkaar</legend>
+        <div class="mens-paneel">
+          <svg class="mens-logo" viewBox="60 50 420 410" aria-hidden="true" focusable="false">
+            <polygon class="mens-gat" points="270,88 350,148 270,206 190,148"/>
+            <polygon points="135,145 270,246 405,145 405,350 360,386 360,240 270,306 180,240 180,386 135,350"/>
+            <polygon points="212,353 270,394 328,353 328,410 270,450 212,410"/>
+            <polygon class="mens-stuk" data-stuk points="270,88 350,148 270,206 190,148"/>
+          </svg>
+          <div class="mens-bediening">
+            <label for="v-mens">Schuif het ruitje terug op zijn plek.</label>
+            <input id="v-mens" class="mens-schuif" type="range" min="0" max="100" step="1" value="50" data-schuif aria-describedby="mens-status">
+            <p class="mens-status" id="mens-status" data-mensstatus aria-live="polite">Het logo mist nog een stukje.</p>
+          </div>
+        </div>
+        <p class="fout" id="fout-mens" hidden></p>
+      </fieldset>
+
       <button class="knop knop-vol knop-breed" type="submit" data-verstuur>Verstuur aanvraag</button>
       <p class="formulier-status" data-status role="status" aria-live="polite"></p>
       <p class="klein">Vrijblijvend. Uw gegevens gebruik ik alleen om op uw vraag te reageren. Lees meer in de <a href="{{r}}privacy/">privacyverklaring</a>.</p>

@@ -612,6 +612,39 @@ html:not(.js) .schud { display: none; }
 .zij-cta .klein { margin-top: 14px; color: var(--muted); }
 
 /* Formulier: velden, vangveld tegen spam en bedankt */
+/* Menscheck: het ruitje van het logo terugschuiven */
+html:not(.js) .menscheck { display: none; }
+.menscheck { border-top: 1px solid var(--lijn); padding-top: 22px; }
+.mens-paneel {
+  display: grid; grid-template-columns: minmax(96px, 136px) minmax(0, 1fr); gap: 8px 22px; align-items: center;
+  padding: 16px 20px; background: var(--bg); border: 1px solid var(--lijn-2); border-radius: var(--ronding);
+  transition: border-color .4s;
+}
+.mens-logo { width: 100%; height: auto; overflow: visible; fill: var(--fg); }
+.mens-gat { fill: none; stroke: var(--muted); stroke-width: 5; stroke-dasharray: 12 9; transition: opacity .4s; }
+.mens-stuk { fill: var(--muted); transition: transform .12s linear, fill .3s; }
+.mens-bediening label { font-size: 1rem; color: var(--fg-2); }
+.mens-schuif {
+  -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 44px; margin: 4px 0 0;
+  background: transparent; cursor: grab; touch-action: pan-y;
+}
+.mens-schuif:active { cursor: grabbing; }
+.mens-schuif::-webkit-slider-runnable-track { height: 1px; background: var(--lijn-2); }
+.mens-schuif::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 20px; height: 20px; margin-top: -10px;
+  background: var(--fg); border: 0; border-radius: 2px; transform: rotate(45deg);
+}
+.mens-schuif::-moz-range-track { height: 1px; background: var(--lijn-2); }
+.mens-schuif::-moz-range-thumb { width: 18px; height: 18px; background: var(--fg); border: 0; border-radius: 2px; transform: rotate(45deg); }
+.mens-schuif:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+.mens-status { font-size: .9375rem; color: var(--muted); }
+.menscheck.is-heel .mens-paneel { border-color: var(--fg-2); }
+.menscheck.is-heel .mens-stuk { fill: var(--fg); transition: transform .5s var(--zacht), fill .3s; }
+.menscheck.is-heel .mens-gat { opacity: 0; }
+.menscheck.is-heel .mens-status { color: var(--fg); }
+.menscheck.is-heel .mens-schuif { cursor: default; opacity: .45; }
+@media (max-width: 420px) { .mens-paneel { grid-template-columns: 1fr; } .mens-logo { width: 132px; } }
+
 .formulier-velden { display: grid; gap: 24px; }
 .formulier-velden[hidden] { display: none; }
 .lokker { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
