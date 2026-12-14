@@ -7,10 +7,17 @@
   /* ── Menu op kleine schermen ── */
   const menuknop = document.querySelector(".menuknop");
   const menu = document.getElementById("hoofdmenu");
+  let werkBalkBij = () => {};
+  let menuY = 0;
   const zetMenu = (open) => {
+    const wasOpen = html.classList.contains("menu-open");
+    if (open && !wasOpen) menuY = scrollY;
     menuknop.setAttribute("aria-expanded", String(open));
     menu.classList.toggle("is-open", open);
     html.classList.toggle("menu-open", open);
+    // Het scrollslot kan de pagina naar boven zetten; zet de bezoeker terug waar hij was
+    if (!open && wasOpen && scrollY !== menuY) scrollTo({ top: menuY, behavior: "instant" });
+    werkBalkBij();
   };
   menuknop.addEventListener("click", () => zetMenu(menuknop.getAttribute("aria-expanded") !== "true"));
   menu.addEventListener("click", (e) => { if (e.target.closest("a")) zetMenu(false); });
@@ -47,6 +54,20 @@
   };
   addEventListener("scroll", opScroll, { passive: true });
   opScroll();
+
+  /* ── Mobiel: bel- en kennismaakknop onderin, na de eerste schermhoogte ── */
+  const balk = document.querySelector("[data-actiebalk]");
+  const voet = document.querySelector(".voet");
+  if (balk && voet && "IntersectionObserver" in window) {
+    let voetInBeeld = false;
+    werkBalkBij = () => {
+      const toon = scrollY > innerHeight * 0.6 && !voetInBeeld && !html.classList.contains("menu-open");
+      if (toon !== balk.classList.contains("is-zichtbaar")) balk.classList.toggle("is-zichtbaar", toon);
+    };
+    addEventListener("scroll", werkBalkBij, { passive: true });
+    new IntersectionObserver(([e]) => { voetInBeeld = e.isIntersecting; werkBalkBij(); }).observe(voet);
+    werkBalkBij();
+  }
 
   /* ── Diensten: een beeld zweeft mee met de muis ── */
   const zweef = document.querySelector("[data-zweefbeeld]");
@@ -145,11 +166,23 @@
       veld.addEventListener("input", () => { if (veld.getAttribute("aria-invalid") === "true") controleer(id); });
     });
 
-    formulier.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const fout = Object.keys(regels).filter((id) => !controleer(id));
-      if (fout.length) { document.getElementById(fout[0]).focus(); status.textContent = ""; return; }
-      const d = new FormData(formulier);
+    // Komt de bezoeker van een dienstpagina? Dan staat die dienst al aangevinkt.
+    const gekozen = new URLSearchParams(location.search).get("dienst");
+    if (gekozen) {
+      const vak = [...formulier.querySelectorAll("[data-sleutel]")].find((v) => v.dataset.sleutel === gekozen);
+      if (vak) vak.checked = true;
+    }
+
+    const velden = formulier.querySelector("[data-velden]");
+    const bedankt = formulier.querySelector("[data-bedankt]");
+    const verstuur = formulier.querySelector("[data-verstuur]");
+    const toonBedankt = () => {
+      velden.hidden = true;
+      bedankt.hidden = false;
+      bedankt.focus();
+      formulier.scrollIntoView({ block: "start" });
+    };
+    const perMail = (d) => {
       const diensten = d.getAll("dienst");
       const tekst = [
         `Naam: ${d.get("naam").trim()}`,
@@ -160,9 +193,31 @@
         "",
         d.get("bericht").trim(),
       ].join("\n");
-      const onderwerp = `Projectaanvraag van ${d.get("naam").trim()}`;
-      location.href = `mailto:info@ikbenmedia.nl?subject=${encodeURIComponent(onderwerp)}&body=${encodeURIComponent(tekst)}`;
-      status.textContent = "Uw e-mailprogramma opent nu met het bericht. Druk daar op verzenden. Opent er niets? Mail dan naar info@ikbenmedia.nl.";
+      location.href = `mailto:info@ikbenmedia.nl?subject=${encodeURIComponent(d.get("_subject"))}&body=${encodeURIComponent(tekst)}`;
+      status.textContent = "Uw e-mailprogramma opent nu met het bericht. Druk daar op verzenden. Opent er niets? Bel of sms dan naar 06 28 35 12 90, of mail naar info@ikbenmedia.nl.";
+    };
+
+    formulier.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const fout = Object.keys(regels).filter((id) => !controleer(id));
+      if (fout.length) { document.getElementById(fout[0]).focus(); status.textContent = ""; return; }
+      const d = new FormData(formulier);
+      d.set("_subject", `Projectaanvraag van ${d.get("naam").trim()}`);
+      if (d.get("_gotcha")) { toonBedankt(); return; }
+      const actie = formulier.dataset.actie;
+      if (!actie) { perMail(d); return; }
+
+      verstuur.disabled = true;
+      status.textContent = "Bezig met versturen...";
+      try {
+        const antwoord = await fetch(actie, { method: "POST", body: d, headers: { Accept: "application/json" } });
+        if (!antwoord.ok) throw new Error(String(antwoord.status));
+        status.textContent = "";
+        toonBedankt();
+      } catch {
+        verstuur.disabled = false;
+        perMail(d);
+      }
     });
   }
 

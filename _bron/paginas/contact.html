@@ -12,8 +12,8 @@
 <div class="wrap contact-raster">
   <div class="contact-info">
     <p class="held-boven">Contact</p>
-    <h1>Meer weten? <em>Stuur een bericht.</em></h1>
-    <p class="dienst-intro">Vertel kort wat u zoekt. Ik reageer meestal binnen twee werkdagen.</p>
+    <h1>Zullen we <em>kennismaken?</em></h1>
+    <p class="dienst-intro">Vertel kort wat u zoekt. Het eerste gesprek is vrijblijvend en ik reageer meestal binnen twee werkdagen.</p>
 
     <dl class="gegevens">
       <div>
@@ -26,10 +26,83 @@
       </div>
       <div>
         <dt>Adres</dt>
-        <dd>Rijnstraat 129<br>2025 RR Haarlem</dd>
+        <dd>Voorbeeldstraat 1<br>1234 AB Haarlem</dd>
       </div>
     </dl>
+  </div>
 
+  <form class="formulier" id="aanvraag" data-formulier data-actie="{{formulier_actie}}" novalidate>
+    <div class="formulier-velden" data-velden>
+      <h2>Projectaanvraag</h2>
+      <p class="formulier-uitleg">{{formulier_uitleg}}</p>
+
+      <fieldset class="veld">
+        <legend>Waar kan ik u mee helpen?</legend>
+        <div class="keuzes">
+          <label class="keuze"><input type="checkbox" name="dienst" value="Logo" data-sleutel="logo"><span>Logo</span></label>
+          <label class="keuze"><input type="checkbox" name="dienst" value="Huisstijl" data-sleutel="huisstijl"><span>Huisstijl</span></label>
+          <label class="keuze"><input type="checkbox" name="dienst" value="Website" data-sleutel="website"><span>Website</span></label>
+          <label class="keuze"><input type="checkbox" name="dienst" value="Social media" data-sleutel="social-media"><span>Social media</span></label>
+          <label class="keuze"><input type="checkbox" name="dienst" value="Drukwerk" data-sleutel="drukwerk"><span>Drukwerk</span></label>
+          <label class="keuze"><input type="checkbox" name="dienst" value="Video of advies" data-sleutel="video-advies"><span>Video of advies</span></label>
+        </div>
+      </fieldset>
+      <div class="veld">
+        <label for="v-naam">Uw naam</label>
+        <input id="v-naam" name="naam" type="text" autocomplete="name" required aria-describedby="fout-naam">
+        <p class="fout" id="fout-naam" hidden></p>
+      </div>
+      <div class="veld">
+        <label for="v-email">Uw e-mailadres</label>
+        <input id="v-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="fout-email">
+        <p class="fout" id="fout-email" hidden></p>
+      </div>
+      <div class="veld">
+        <label for="v-telefoon">Telefoonnummer <span class="optioneel">(mag leeg blijven)</span></label>
+        <input id="v-telefoon" name="telefoon" type="tel" autocomplete="tel" inputmode="tel">
+      </div>
+      <div class="veld">
+        <label for="v-bericht">Uw vraag of idee</label>
+        <textarea id="v-bericht" name="bericht" rows="5" required aria-describedby="hint-bericht fout-bericht"></textarea>
+        <p class="hint" id="hint-bericht">Bijvoorbeeld: wat wilt u laten maken, voor wie, en wanneer moet het klaar zijn? Een paar zinnen is genoeg.</p>
+        <p class="fout" id="fout-bericht" hidden></p>
+      </div>
+      <fieldset class="veld">
+        <legend>Budget <span class="optioneel">(een schatting is genoeg)</span></legend>
+        <div class="keuzes">
+          <label class="keuze"><input type="radio" name="budget" value="tot 1.000 euro"><span>Tot € 1.000</span></label>
+          <label class="keuze"><input type="radio" name="budget" value="1.000 tot 2.500 euro"><span>€ 1.000 tot 2.500</span></label>
+          <label class="keuze"><input type="radio" name="budget" value="2.500 tot 5.000 euro"><span>€ 2.500 tot 5.000</span></label>
+          <label class="keuze"><input type="radio" name="budget" value="meer dan 5.000 euro"><span>Meer dan € 5.000</span></label>
+          <label class="keuze"><input type="radio" name="budget" value="weet ik nog niet" checked><span>Weet ik nog niet</span></label>
+        </div>
+      </fieldset>
+      <div class="lokker" aria-hidden="true">
+        <label for="v-website">Laat dit veld leeg</label>
+        <input id="v-website" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
+      </div>
+
+      <button class="knop knop-vol knop-breed" type="submit" data-verstuur>Verstuur aanvraag</button>
+      <p class="formulier-status" data-status role="status" aria-live="polite"></p>
+      <p class="klein">Vrijblijvend. Uw gegevens gebruik ik alleen om op uw vraag te reageren. Lees meer in de <a href="{{r}}privacy/">privacyverklaring</a>.</p>
+    </div>
+
+    <div class="bedankt" data-bedankt tabindex="-1" hidden>
+      <h2>Bedankt, uw aanvraag is <em>binnen.</em></h2>
+      <p>Ik lees uw bericht zelf en reageer meestal binnen twee werkdagen. Heeft het haast? Bel of sms dan naar <a href="tel:+31628351290">06 28 35 12 90</a>.</p>
+      <a class="pijllink" href="{{r}}#werk">Bekijk intussen mijn werk</a>
+    </div>
+  </form>
+
+  <div class="contact-extra">
+    <div class="tip">
+      <h2>Wat gebeurt er na uw aanvraag?</h2>
+      <ol class="genummerd">
+        <li>Ik lees uw bericht en neem contact met u op, meestal binnen twee werkdagen.</li>
+        <li>We plannen een vrijblijvend gesprek, op locatie of online.</li>
+        <li>U krijgt een offerte en een planning. Pas als u akkoord geeft, ga ik aan de slag.</li>
+      </ol>
+    </div>
     <div class="tip">
       <h2>Handig om te weten</h2>
       <ul>
@@ -39,55 +112,4 @@
       </ul>
     </div>
   </div>
-
-  <form class="formulier" data-formulier novalidate>
-    <h2>Projectaanvraag</h2>
-    <p class="formulier-uitleg">Na het versturen opent uw e-mailprogramma met een ingevuld bericht. U hoeft alleen nog op verzenden te drukken.</p>
-
-    <div class="veld">
-      <label for="v-naam">Uw naam</label>
-      <input id="v-naam" name="naam" type="text" autocomplete="name" required aria-describedby="fout-naam">
-      <p class="fout" id="fout-naam" hidden></p>
-    </div>
-    <div class="veld">
-      <label for="v-email">Uw e-mailadres</label>
-      <input id="v-email" name="email" type="email" autocomplete="email" required aria-describedby="fout-email">
-      <p class="fout" id="fout-email" hidden></p>
-    </div>
-    <div class="veld">
-      <label for="v-telefoon">Telefoonnummer <span class="optioneel">(mag leeg blijven)</span></label>
-      <input id="v-telefoon" name="telefoon" type="tel" autocomplete="tel">
-    </div>
-    <fieldset class="veld">
-      <legend>Waar kan ik u mee helpen?</legend>
-      <div class="keuzes">
-        <label class="keuze"><input type="checkbox" name="dienst" value="Logo"><span>Logo</span></label>
-        <label class="keuze"><input type="checkbox" name="dienst" value="Huisstijl"><span>Huisstijl</span></label>
-        <label class="keuze"><input type="checkbox" name="dienst" value="Website"><span>Website</span></label>
-        <label class="keuze"><input type="checkbox" name="dienst" value="Social media"><span>Social media</span></label>
-        <label class="keuze"><input type="checkbox" name="dienst" value="Drukwerk"><span>Drukwerk</span></label>
-        <label class="keuze"><input type="checkbox" name="dienst" value="Video of advies"><span>Video of advies</span></label>
-      </div>
-    </fieldset>
-    <div class="veld">
-      <label for="v-bericht">Uw vraag of idee</label>
-      <textarea id="v-bericht" name="bericht" rows="6" required aria-describedby="hint-bericht fout-bericht"></textarea>
-      <p class="hint" id="hint-bericht">Bijvoorbeeld: wat wilt u laten maken, voor wie, en wanneer moet het klaar zijn?</p>
-      <p class="fout" id="fout-bericht" hidden></p>
-    </div>
-    <fieldset class="veld">
-      <legend>Budget <span class="optioneel">(een schatting is genoeg)</span></legend>
-      <div class="keuzes">
-        <label class="keuze"><input type="radio" name="budget" value="tot 1.000 euro"><span>Tot € 1.000</span></label>
-        <label class="keuze"><input type="radio" name="budget" value="1.000 tot 2.500 euro"><span>€ 1.000 tot 2.500</span></label>
-        <label class="keuze"><input type="radio" name="budget" value="2.500 tot 5.000 euro"><span>€ 2.500 tot 5.000</span></label>
-        <label class="keuze"><input type="radio" name="budget" value="meer dan 5.000 euro"><span>Meer dan € 5.000</span></label>
-        <label class="keuze"><input type="radio" name="budget" value="weet ik nog niet" checked><span>Weet ik nog niet</span></label>
-      </div>
-    </fieldset>
-
-    <button class="knop knop-vol knop-breed" type="submit">Verstuur aanvraag</button>
-    <p class="formulier-status" data-status role="status" aria-live="polite"></p>
-    <p class="klein">Uw gegevens gebruik ik alleen om op uw vraag te reageren. Lees meer in de <a href="{{r}}privacy/">privacyverklaring</a>.</p>
-  </form>
 </div>

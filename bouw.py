@@ -26,6 +26,10 @@ from urllib.parse import urlparse
 
 BASIS_URL = "https://ischabiesbrouck.github.io/ikbenmedia/"
 
+# Adres waar het contactformulier naartoe gaat, bijvoorbeeld "https://formspree.io/f/abcdwxyz".
+# Leeg laten: het formulier opent dan het e-mailprogramma van de bezoeker (minder aanvragen).
+FORMULIER_ACTIE = ""
+
 MAP = Path(__file__).resolve().parent
 SRC = MAP / "_bron"
 BEELDEN = json.loads((MAP / "assets" / "img" / "beelden.json").read_text(encoding="utf-8"))
@@ -36,8 +40,10 @@ BEDRIJF = {
     "slogan": "Projecten met een verhaal, ontwerp met een ziel.",
     "email": "info@ikbenmedia.nl",
     "telefoon": "+31628351290",
-    "straat": "Rijnstraat 129",
-    "postcode": "2025 RR",
+    # Straat en postcode bewust leeg: op de site staat een voorbeeldadres, en dat
+    # hoort niet als echt adres in de gegevens voor Google. Vul in als het adres openbaar mag.
+    "straat": "",
+    "postcode": "",
     "plaats": "Haarlem",
 }
 
@@ -159,14 +165,14 @@ def structured_data(meta, url):
         "image": b + "assets/img/og-ikbenmedia.jpg",
         "email": BEDRIJF["email"],
         "telephone": BEDRIJF["telefoon"],
-        "address": {
+        "address": {k: v for k, v in {
             "@type": "PostalAddress",
             "streetAddress": BEDRIJF["straat"],
             "postalCode": BEDRIJF["postcode"],
             "addressLocality": BEDRIJF["plaats"],
             "addressRegion": "Noord-Holland",
             "addressCountry": "NL",
-        },
+        }.items() if v},
         "areaServed": [
             {"@type": "City", "name": "Haarlem"},
             {"@type": "AdministrativeArea", "name": "Noord-Holland"},
@@ -285,6 +291,31 @@ def structured_data(meta, url):
                       ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
 
+# {{offerte:huisstijl}} in een dienstpagina wordt een blok met prijsuitleg en een knop
+# naar het formulier, waarop die dienst al is aangevinkt.
+OFFERTE_TAG = re.compile(r"\{\{offerte:([a-z-]+)\}\}")
+
+
+def offerte_blok(sleutel):
+    return (
+        '<div class="kader zij-cta">'
+        '<h2>Wat kost het?</h2>'
+        '<p>Dat hangt af van wat u nodig heeft. Na een kort, vrijblijvend gesprek krijgt u een offerte op maat. '
+        'Zo weet u vooraf waar u aan toe bent.</p>'
+        f'<a class="knop knop-vol knop-breed" href="{{{{r}}}}contact/?dienst={sleutel}">Vraag een offerte aan</a>'
+        '<p class="klein">Liever even bellen? <a href="tel:+31628351290">06 28 35 12 90</a></p>'
+        '</div>'
+    )
+
+
+ACTIEBALK = (
+    '<div class="actiebalk" data-actiebalk>'
+    '<a class="knop knop-lijn" href="tel:+31628351290">Bellen</a>'
+    '<a class="knop knop-vol" href="{{r}}contact/">Plan een kennismaking</a>'
+    '</div>'
+)
+
+
 def bouw():
     opmaak = (SRC / "opmaak.html").read_text(encoding="utf-8")
     css_bron = compacte_css((SRC / "stijl.css").read_text(encoding="utf-8"))
@@ -307,6 +338,12 @@ def bouw():
         inhoud = meta["inhoud"]
         if meta.get("faq"):
             inhoud = inhoud.replace("{{faq}}", faq_html(meta["faq"]))
+        inhoud = OFFERTE_TAG.sub(lambda m: offerte_blok(m.group(1)), inhoud)
+        inhoud = inhoud.replace("{{formulier_actie}}", html.escape(FORMULIER_ACTIE))
+        inhoud = inhoud.replace("{{formulier_uitleg}}", (
+            "Vul in wat u weet. U krijgt meestal binnen twee werkdagen antwoord."
+            if FORMULIER_ACTIE else
+            "Na het versturen opent uw e-mailprogramma met een ingevuld bericht. U hoeft alleen nog op verzenden te drukken."))
         beelden_op_pagina = [lees_attrs(m.group(1))["naam"] for m in BEELD_TAG.finditer(inhoud)]
         inhoud = BEELD_TAG.sub(lambda m: beeld_html(lees_attrs(m.group(1)), r), inhoud)
 
@@ -333,6 +370,8 @@ def bouw():
             "pad_basis": pad_basis,
             "js_v": js_v,
             "jaar": str(date.today().year),
+            # Vaste actiebalk op mobiel; niet op de contactpagina zelf
+            "actiebalk": "" if meta.get("sectie") == "contact" else ACTIEBALK,
         }
         pagina = opmaak
         for sleutel, waarde in vervang.items():
