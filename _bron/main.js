@@ -203,15 +203,33 @@
       if (fout.length) { document.getElementById(fout[0]).focus(); status.textContent = ""; return; }
       const d = new FormData(formulier);
       d.set("_subject", `Projectaanvraag van ${d.get("naam").trim()}`);
-      if (d.get("_gotcha")) { toonBedankt(); return; }
+      if (d.get("_honey")) { toonBedankt(); return; }
       const actie = formulier.dataset.actie;
       if (!actie) { perMail(d); return; }
 
+      // Als JSON versturen: één veld per vraag, meerdere diensten samengevoegd
+      const gegevens = {
+        Naam: d.get("naam").trim(),
+        email: d.get("email").trim(),
+        Telefoon: d.get("telefoon").trim() || "niet ingevuld",
+        Diensten: d.getAll("dienst").join(", ") || "niet ingevuld",
+        Budget: d.get("budget") || "niet ingevuld",
+        Bericht: d.get("bericht").trim(),
+        _subject: d.get("_subject"),
+        _template: "table",
+        _captcha: "false",
+      };
       verstuur.disabled = true;
       status.textContent = "Bezig met versturen...";
       try {
-        const antwoord = await fetch(actie, { method: "POST", body: d, headers: { Accept: "application/json" } });
-        if (!antwoord.ok) throw new Error(String(antwoord.status));
+        const antwoord = await fetch(actie, {
+          method: "POST",
+          body: JSON.stringify(gegevens),
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+        });
+        const uitslag = await antwoord.json().catch(() => ({}));
+        // FormSubmit meldt problemen (zoals een nog niet geactiveerd formulier) met success "false"
+        if (!antwoord.ok || String(uitslag.success ?? "true") !== "true") throw new Error(uitslag.message || String(antwoord.status));
         status.textContent = "";
         toonBedankt();
       } catch {

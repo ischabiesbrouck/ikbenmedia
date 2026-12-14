@@ -26,9 +26,10 @@ from urllib.parse import urlparse
 
 BASIS_URL = "https://ischabiesbrouck.github.io/ikbenmedia/"
 
-# Adres waar het contactformulier naartoe gaat, bijvoorbeeld "https://formspree.io/f/abcdwxyz".
+# Adres waar het contactformulier naartoe gaat. FormSubmit werkt zonder account: het stuurt
+# aanvragen door naar dit e-mailadres. De eerste keer komt er een mail met een activeerlink.
 # Leeg laten: het formulier opent dan het e-mailprogramma van de bezoeker (minder aanvragen).
-FORMULIER_ACTIE = ""
+FORMULIER_ACTIE = "https://formsubmit.co/ajax/info@ikbenmedia.nl"
 
 MAP = Path(__file__).resolve().parent
 SRC = MAP / "_bron"

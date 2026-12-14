@@ -47,9 +47,11 @@ python -m http.server 8800
   die de site nodig heeft. Opnieuw maken: `python _bron/lettertypen.py`.
 - De stijl staat compact in elke pagina, pagina's laden alvast als u over een link beweegt
   (speculation rules), en foto's zijn AVIF met WebP als terugval.
-- Het contactformulier opent het e-mailprogramma van de bezoeker (GitHub Pages heeft geen server).
-  Beter voor het aantal aanvragen: maak een gratis formulier aan bij een dienst als Formspree,
-  zet het adres (bijvoorbeeld `https://formspree.io/f/abcdwxyz`) in `FORMULIER_ACTIE` in `bouw.py`
-  en draai `python bouw.py`. Het formulier verstuurt dan direct en toont een bedankmelding.
+- Het contactformulier verstuurt via FormSubmit (formsubmit.co), zonder account. Aanvragen komen
+  binnen op het e-mailadres in `FORMULIER_ACTIE` in `bouw.py`. De allereerste keer stuurt FormSubmit
+  een mail met een activeerlink; pas na die klik komen aanvragen door. Lukt versturen niet, dan
+  opent het formulier als terugval het e-mailprogramma van de bezoeker.
+  Tip: na activeren geeft FormSubmit een geheime code. Zet die in plaats van het e-mailadres in
+  `FORMULIER_ACTIE` (`https://formsubmit.co/ajax/<code>`), dan staat uw adres niet in de code.
 - Links naar het formulier kunnen een dienst vooraf aanvinken: `contact/?dienst=huisstijl`
   (logo, huisstijl, website, social-media, drukwerk, video-advies).
