@@ -193,8 +193,8 @@
         "",
         d.get("bericht").trim(),
       ].join("\n");
-      location.href = `mailto:info@ikbenmedia.nl?subject=${encodeURIComponent(d.get("_subject"))}&body=${encodeURIComponent(tekst)}`;
-      status.textContent = "Uw e-mailprogramma opent nu met het bericht. Druk daar op verzenden. Opent er niets? Bel of sms dan naar 06 28 35 12 90, of mail naar info@ikbenmedia.nl.";
+      location.href = `mailto:ischa.biesbrouck@gmail.com?subject=${encodeURIComponent(d.get("_subject"))}&body=${encodeURIComponent(tekst)}`;
+      status.textContent = "Uw e-mailprogramma opent nu met het bericht. Druk daar op verzenden. Opent er niets? Bel of sms dan naar 06 28 35 12 90, of mail naar ischa.biesbrouck@gmail.com.";
     };
 
     formulier.addEventListener("submit", async (e) => {

@@ -698,6 +698,8 @@ html:not(.js) .schud { display: none; }
 .voet ul a, .voet address a { text-decoration: none; }
 .voet a:hover { color: var(--fg); }
 .voet address { font-style: normal; color: var(--fg-2); line-height: 1.8; }
+/* Lange e-mailadressen mogen in smalle kolommen afbreken */
+.gegevens dd, .voet-mail { overflow-wrap: anywhere; }
 @media (min-width: 900px) {
   /* E-mailadres op dezelfde basislijn als de laatste regel van de titel */
   .voet-cta { grid-template-columns: 1fr auto; align-items: end; align-items: last baseline; }

@@ -29,7 +29,7 @@ BASIS_URL = "https://ischabiesbrouck.github.io/ikbenmedia/"
 # Adres waar het contactformulier naartoe gaat. FormSubmit werkt zonder account: het stuurt
 # aanvragen door naar dit e-mailadres. De eerste keer komt er een mail met een activeerlink.
 # Leeg laten: het formulier opent dan het e-mailprogramma van de bezoeker (minder aanvragen).
-FORMULIER_ACTIE = "https://formsubmit.co/ajax/info@ikbenmedia.nl"
+FORMULIER_ACTIE = "https://formsubmit.co/ajax/ischa.biesbrouck@gmail.com"
 
 MAP = Path(__file__).resolve().parent
 SRC = MAP / "_bron"
@@ -39,7 +39,7 @@ BEDRIJF = {
     "naam": "IkBenMedia",
     "eigenaar": "Ischa Biesbrouck",
     "slogan": "Projecten met een verhaal, ontwerp met een ziel.",
-    "email": "info@ikbenmedia.nl",
+    "email": "ischa.biesbrouck@gmail.com",
     "telefoon": "+31628351290",
     # Straat en postcode bewust leeg: op de site staat een voorbeeldadres, en dat
     # hoort niet als echt adres in de gegevens voor Google. Vul in als het adres openbaar mag.
