@@ -49,8 +49,11 @@ python -m http.server 8800
   (speculation rules), en foto's zijn AVIF met WebP als terugval.
 - Het contactformulier verstuurt via FormSubmit (formsubmit.co), zonder account. Aanvragen komen
   binnen op het e-mailadres in `FORMULIER_ACTIE` in `bouw.py`. De allereerste keer stuurt FormSubmit
-  een mail met een activeerlink; pas na die klik komen aanvragen door. Lukt versturen niet, dan
-  opent het formulier als terugval het e-mailprogramma van de bezoeker.
+  een mail met een activeerlink; pas na die klik komen aanvragen door. Het formulier verstuurt
+  altijd in de browser, er opent nooit een e-mailprogramma. Lukt versturen niet, dan blijft alles
+  ingevuld staan met een melding om het opnieuw te proberen. Zonder JavaScript post de browser
+  direct naar FormSubmit, dat dan zelf een controle en bedankpagina toont.
+  Een menscheck (het ruitje van het logo terugschuiven) houdt spamrobots tegen.
   Tip: na activeren geeft FormSubmit een geheime code. Zet die in plaats van het e-mailadres in
   `FORMULIER_ACTIE` (`https://formsubmit.co/ajax/<code>`), dan staat uw adres niet in de code.
 - Links naar het formulier kunnen een dienst vooraf aanvinken: `contact/?dienst=huisstijl`

@@ -705,6 +705,7 @@ html:not(.js) .menscheck { display: none; }
 
 .formulier-status:empty { display: none; }
 .formulier-status { padding: 14px 18px; border-radius: var(--ronding); border: 1px solid var(--lijn-2); color: var(--fg); }
+.formulier-status.is-fout { border-color: var(--fg-2); border-left-width: 3px; }
 
 /* ───────── Footer ───────── */
 

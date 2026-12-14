@@ -204,19 +204,10 @@ bedankt.hidden = false;
 bedankt.focus();
 formulier.scrollIntoView({ block: "start" });
 };
-const perMail = (d) => {
-const diensten = d.getAll("dienst");
-const tekst = [
-`Naam: ${d.get("naam").trim()}`,
-`E-mail: ${d.get("email").trim()}`,
-`Telefoon: ${d.get("telefoon").trim() || "niet ingevuld"}`,
-`Diensten: ${diensten.length ? diensten.join(", ") : "niet ingevuld"}`,
-`Budget: ${d.get("budget") || "niet ingevuld"}`,
-"",
-d.get("bericht").trim(),
-].join("\n");
-location.href = `mailto:ischa.biesbrouck@gmail.com?subject=${encodeURIComponent(d.get("_subject"))}&body=${encodeURIComponent(tekst)}`;
-status.textContent = "Uw e-mailprogramma opent nu met het bericht. Druk daar op verzenden. Opent er niets? Bel of sms dan naar 06 28 35 12 90, of mail naar ischa.biesbrouck@gmail.com.";
+const mislukt = () => {
+status.innerHTML = 'Versturen is niet gelukt. Uw gegevens staan er nog; probeer het over een minuut opnieuw. ' +
+'Lukt het dan nog niet? Bel of sms naar <a href="tel:+31628351290">06 28 35 12 90</a>.';
+status.classList.add("is-fout");
 };
 formulier.addEventListener("submit", async (e) => {
 e.preventDefault();
@@ -227,7 +218,6 @@ const d = new FormData(formulier);
 d.set("_subject", `Projectaanvraag van ${d.get("naam").trim()}`);
 if (d.get("_honey") || Date.now() - geladen < 4000) { toonBedankt(); return; }
 const actie = formulier.dataset.actie;
-if (!actie) { perMail(d); return; }
 const gegevens = {
 Naam: d.get("naam").trim(),
 email: d.get("email").trim(),
@@ -240,20 +230,27 @@ _template: "table",
 _captcha: "false",
 };
 verstuur.disabled = true;
-status.textContent = "Bezig met versturen...";
+verstuur.textContent = "Bezig met versturen...";
+status.textContent = "";
+status.classList.remove("is-fout");
+const stop = new AbortController();
+const wekker = setTimeout(() => stop.abort(), 20000);
 try {
 const antwoord = await fetch(actie, {
 method: "POST",
 body: JSON.stringify(gegevens),
 headers: { "Content-Type": "application/json", Accept: "application/json" },
+signal: stop.signal,
 });
 const uitslag = await antwoord.json().catch(() => ({}));
 if (!antwoord.ok || String(uitslag.success ?? "true") !== "true") throw new Error(uitslag.message || String(antwoord.status));
-status.textContent = "";
 toonBedankt();
 } catch {
+mislukt();
+} finally {
+clearTimeout(wekker);
 verstuur.disabled = false;
-perMail(d);
+verstuur.textContent = "Verstuur aanvraag";
 }
 });
 }

@@ -31,7 +31,9 @@
     </dl>
   </div>
 
-  <form class="formulier" id="aanvraag" data-formulier data-actie="{{formulier_actie}}" novalidate>
+  <form class="formulier" id="aanvraag" data-formulier data-actie="{{formulier_actie}}" action="{{formulier_actie_zonder_js}}" method="post" novalidate>
+    <input type="hidden" name="_subject" value="Projectaanvraag via de website">
+    <input type="hidden" name="_template" value="table">
     <div class="formulier-velden" data-velden>
       <h2>Projectaanvraag</h2>
       <p class="formulier-uitleg">{{formulier_uitleg}}</p>
