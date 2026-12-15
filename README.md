@@ -25,6 +25,11 @@ Commit en push daarna naar `main`; GitHub Pages zet de site vanzelf online.
 3. Gebruik de foto in een pagina met `<beeld naam="..." alt="Wat er op de foto staat" sizes="...">`.
    `bouw.py` maakt daar een `<picture>` van.
 
+De foto's van de diensten, van Youth for Christ en het bisdom, en de sfeerfoto's (`sfeer-*`) komen
+van Unsplash, met de gratis Unsplash-licentie (ook commercieel gebruik, naamsvermelding niet verplicht).
+De bronpagina's staan in `_bron/beelden/bronnen.json`. Het werk, het portret, het wapen van
+Ludovicus IX en het portret van BoztoprakSolutions zijn eigen beeld.
+
 ## Eigen domein koppelen
 
 1. Zet in `bouw.py` de regel `BASIS_URL` op het nieuwe adres, bijvoorbeeld `https://www.ikbenmedia.nl/`.
@@ -45,7 +50,8 @@ python -m http.server 8800
 - Gewone HTML, CSS en JavaScript. Geen frameworks, geen cookies, geen trackers.
 - Lettertype Archivo (SIL Open Font License), zelf gehost en verkleind tot de tekens
   die de site nodig heeft. Opnieuw maken: `python _bron/lettertypen.py`. (Lora wordt niet meer gebruikt.)
-- Bewust geen typische AI-sitekenmerken: geen pilknoppen, geen cursieve accentwoorden in koppen,
+- Knoppen en keuzes zijn rond (op verzoek), foto's en kaarten hebben ronde hoeken.
+- Bewust geen typische AI-sitekenmerken: geen cursieve accentwoorden in koppen,
   geen labeltjes boven koppen, geen vervaging, geen animaties bij scrollen, geen beeld dat de muis
   volgt, geen genummerde lijstjes als decoratie en geen standaardgrijzen van Apple of Tailwind.
 - De stijl staat compact in elke pagina, pagina's laden alvast als u over een link beweegt

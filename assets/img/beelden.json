@@ -30,42 +30,43 @@
  },
  "dienst-logo": {
   "breedtes": [
-   400,
-   640
+   480,
+   800
   ],
-  "verhouding": 0.8
+  "verhouding": 0.8002
  },
  "dienst-huisstijl": {
   "breedtes": [
-   400,
-   640
+   480,
+   800
   ],
-  "verhouding": 0.8
+  "verhouding": 0.8001
  },
  "dienst-website": {
   "breedtes": [
-   234
+   480,
+   800
   ],
-  "verhouding": 0.8014
+  "verhouding": 0.8
  },
  "dienst-social": {
   "breedtes": [
-   400,
-   488
+   480,
+   800
   ],
   "verhouding": 0.8
  },
  "dienst-drukwerk": {
   "breedtes": [
-   400,
-   640
+   480,
+   800
   ],
   "verhouding": 0.8
  },
  "dienst-meer": {
   "breedtes": [
-   400,
-   640
+   480,
+   800
   ],
   "verhouding": 0.8
  },
@@ -77,7 +78,8 @@
  },
  "relatie-yfc": {
   "breedtes": [
-   400
+   480,
+   800
   ],
   "verhouding": 1.0
  },
@@ -89,8 +91,55 @@
  },
  "relatie-bisdom": {
   "breedtes": [
-   400
+   480,
+   800
   ],
   "verhouding": 1.0
+ },
+ "sfeer-spaarne": {
+  "breedtes": [
+   480,
+   800
+  ],
+  "verhouding": 0.8
+ },
+ "sfeer-markt": {
+  "breedtes": [
+   800,
+   1400,
+   2000
+  ],
+  "verhouding": 2.3337
+ },
+ "sfeer-schetsen": {
+  "breedtes": [
+   800,
+   1400,
+   2000
+  ],
+  "verhouding": 2.3337
+ },
+ "sfeer-letters": {
+  "breedtes": [
+   800,
+   1400,
+   2000
+  ],
+  "verhouding": 2.3337
+ },
+ "sfeer-gesprek": {
+  "breedtes": [
+   480,
+   800
+  ],
+  "verhouding": 0.8
+ },
+ "sfeer-loep": {
+  "breedtes": [
+   800,
+   1400,
+   2000
+  ],
+  "verhouding": 2.3337
  }
 }
