@@ -307,8 +307,8 @@ def offerte_blok(sleutel):
     return (
         '<div class="kader zij-cta">'
         '<h2>Wat kost het?</h2>'
-        '<p>Dat hangt af van wat u nodig heeft. Na een kort, vrijblijvend gesprek krijgt u een offerte op maat. '
-        'Zo weet u vooraf waar u aan toe bent.</p>'
+        '<p>Dat hangt af van de opdracht. Na een kort gesprek, dat niets kost, krijgt u een offerte. '
+        'U kent de prijs dus voordat ik begin.</p>'
         f'<a class="knop knop-vol knop-breed" href="{{{{r}}}}contact/?dienst={sleutel}">Vraag een offerte aan</a>'
         '<p class="klein">Liever even bellen? <a href="tel:+31628351290">06 28 35 12 90</a></p>'
         '</div>'

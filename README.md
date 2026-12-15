@@ -43,8 +43,11 @@ python -m http.server 8800
 ## Techniek
 
 - Gewone HTML, CSS en JavaScript. Geen frameworks, geen cookies, geen trackers.
-- Lettertypen Archivo en Lora (SIL Open Font License), zelf gehost en verkleind tot de tekens
-  die de site nodig heeft. Opnieuw maken: `python _bron/lettertypen.py`.
+- Lettertype Archivo (SIL Open Font License), zelf gehost en verkleind tot de tekens
+  die de site nodig heeft. Opnieuw maken: `python _bron/lettertypen.py`. (Lora wordt niet meer gebruikt.)
+- Bewust geen typische AI-sitekenmerken: geen pilknoppen, geen cursieve accentwoorden in koppen,
+  geen labeltjes boven koppen, geen vervaging, geen animaties bij scrollen, geen beeld dat de muis
+  volgt, geen genummerde lijstjes als decoratie en geen standaardgrijzen van Apple of Tailwind.
 - De stijl staat compact in elke pagina, pagina's laden alvast als u over een link beweegt
   (speculation rules), en foto's zijn AVIF met WebP als terugval.
 - Het contactformulier verstuurt via FormSubmit (formsubmit.co), zonder account. Aanvragen komen
