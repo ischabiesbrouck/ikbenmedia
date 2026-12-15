@@ -30,8 +30,12 @@ BASIS_URL = "https://ischabiesbrouck.github.io/ikbenmedia/"
 # aanvragen door naar dit e-mailadres. De eerste keer komt er een mail met een activeerlink.
 # Het formulier verstuurt altijd in de browser; er opent nooit een e-mailprogramma.
 FORMULIER_ACTIE = "https://formsubmit.co/ajax/ischa.biesbrouck@gmail.com"
-# Zonder JavaScript post de browser naar het gewone adres; FormSubmit toont dan zelf een bedankpagina.
+# Dit adres staat alleen op de verstuurknop die verschijnt na het juiste puzzelstukje.
+# Met JavaScript leest de site het daar uit en verstuurt via /ajax/; zonder JavaScript post de
+# browser er rechtstreeks heen en toont FormSubmit zelf nog een controle en een bedankpagina.
 FORMULIER_ACTIE_ZONDER_JS = FORMULIER_ACTIE.replace("/ajax/", "/")
+# FormSubmit gooit berichten met deze woorden weg (controle op hun server).
+FORMULIER_BLACKLIST = "casino, viagra, cialis, backlinks, bitcoin, crypto investment, forex, loan offer, seo services, porn"
 
 MAP = Path(__file__).resolve().parent
 SRC = MAP / "_bron"
@@ -342,8 +346,8 @@ def bouw():
         if meta.get("faq"):
             inhoud = inhoud.replace("{{faq}}", faq_html(meta["faq"]))
         inhoud = OFFERTE_TAG.sub(lambda m: offerte_blok(m.group(1)), inhoud)
-        inhoud = inhoud.replace("{{formulier_actie}}", html.escape(FORMULIER_ACTIE))
         inhoud = inhoud.replace("{{formulier_actie_zonder_js}}", html.escape(FORMULIER_ACTIE_ZONDER_JS))
+        inhoud = inhoud.replace("{{formulier_blacklist}}", html.escape(FORMULIER_BLACKLIST))
         inhoud = inhoud.replace("{{formulier_uitleg}}",
             "Vul in wat u weet. U krijgt meestal binnen twee werkdagen antwoord.")
         beelden_op_pagina = [lees_attrs(m.group(1))["naam"] for m in BEELD_TAG.finditer(inhoud)]

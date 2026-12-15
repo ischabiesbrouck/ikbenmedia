@@ -130,7 +130,7 @@ golf.addEventListener("pointerleave", () => { muisX = null; start(); });
 }
 new IntersectionObserver(([e]) => { zichtbaar = e.isIntersecting; if (zichtbaar) start(); }).observe(golf);
 }
-/* ── Contactformulier: controleren en als e-mail openen ── */
+/* ── Contactformulier: controleren, menscheck en versturen in de browser ── */
 const formulier = document.querySelector("[data-formulier]");
 if (formulier) {
 const status = formulier.querySelector("[data-status]");
@@ -158,46 +158,25 @@ if (gekozen) {
 const vak = [...formulier.querySelectorAll("[data-sleutel]")].find((v) => v.dataset.sleutel === gekozen);
 if (vak) vak.checked = true;
 }
+formulier.noValidate = true;
 const geladen = Date.now();
-const check = formulier.querySelector("[data-menscheck]");
-let mensOk = () => true;
-if (check) {
-const schuif = check.querySelector("[data-schuif]");
-const stuk = check.querySelector("[data-stuk]");
-const melding = check.querySelector("[data-mensstatus]");
-const fout = document.getElementById("fout-mens");
-const doel = 15 + Math.round(Math.random() * 70);
-const start = doel > 50 ? doel - 32 - Math.round(Math.random() * 10) : doel + 32 + Math.round(Math.random() * 10);
-let echteInvoer = 0;
-schuif.value = String(start);
-const teken = () => {
-const v = Number(schuif.value);
-const verschil = v - doel;
-const heel = Math.abs(verschil) <= 2 && echteInvoer > 1;
-const dx = heel ? 0 : verschil * 1.6;
-const dy = heel ? 0 : Math.min(Math.abs(verschil), 20) * -1.2;
-stuk.style.transform = `translate(${dx}px, ${dy}px)`;
-check.classList.toggle("is-heel", heel);
-schuif.setAttribute("aria-valuetext", heel ? "Op zijn plek" : verschil < 0 ? "Te ver naar links" : "Te ver naar rechts");
-melding.textContent = heel ? "Dank u. Het logo is weer heel." : Math.abs(verschil) <= 10 && echteInvoer ? "Bijna..." : "Het logo mist nog een stukje.";
-if (heel) { fout.hidden = true; fout.textContent = ""; }
-return heel;
-};
-schuif.addEventListener("input", (e) => { if (e.isTrusted) echteInvoer++; teken(); });
-schuif.addEventListener("change", () => { if (teken()) schuif.value = String(doel); });
-teken();
-mensOk = () => {
-const heel = teken();
-if (!heel) {
-fout.textContent = "Zet eerst het logo in elkaar: schuif het ruitje op zijn plek.";
-fout.hidden = false;
+const tegels = formulier.querySelector("[data-tegels]");
+if (tegels) {
+const lijst = [...tegels.children];
+for (let i = lijst.length - 1; i > 0; i--) {
+const j = Math.floor(Math.random() * (i + 1));
+[lijst[i], lijst[j]] = [lijst[j], lijst[i]];
 }
-return heel;
-};
+lijst.forEach((t) => tegels.append(t));
 }
+let echteKeuze = false;
+let echteKlik = false;
+formulier.querySelectorAll('input[name="stukje"]').forEach((r) =>
+r.addEventListener("change", (e) => { echteKeuze = e.isTrusted; }));
 const velden = formulier.querySelector("[data-velden]");
 const bedankt = formulier.querySelector("[data-bedankt]");
 const verstuur = formulier.querySelector("[data-verstuur]");
+verstuur.addEventListener("click", (e) => { echteKlik = e.isTrusted; });
 const toonBedankt = () => {
 velden.hidden = true;
 bedankt.hidden = false;
@@ -213,11 +192,13 @@ formulier.addEventListener("submit", async (e) => {
 e.preventDefault();
 const fout = Object.keys(regels).filter((id) => !controleer(id));
 if (fout.length) { document.getElementById(fout[0]).focus(); status.textContent = ""; return; }
-if (!mensOk()) { formulier.querySelector("[data-schuif]").focus(); status.textContent = ""; return; }
 const d = new FormData(formulier);
 d.set("_subject", `Projectaanvraag van ${d.get("naam").trim()}`);
-if (d.get("_honey") || Date.now() - geladen < 4000) { toonBedankt(); return; }
-const actie = formulier.dataset.actie;
+const viaKnop = e.submitter === verstuur && verstuur.checkVisibility();
+const robot = d.get("_honey") || Date.now() - geladen < 4000 || !viaKnop || !echteKlik || !echteKeuze;
+echteKlik = false;
+if (robot) { toonBedankt(); return; }
+const actie = verstuur.formAction.replace("formsubmit.co/", "formsubmit.co/ajax/");
 const gegevens = {
 Naam: d.get("naam").trim(),
 email: d.get("email").trim(),
@@ -228,6 +209,7 @@ Bericht: d.get("bericht").trim(),
 _subject: d.get("_subject"),
 _template: "table",
 _captcha: "false",
+_blacklist: d.get("_blacklist"),
 };
 verstuur.disabled = true;
 verstuur.textContent = "Bezig met versturen...";

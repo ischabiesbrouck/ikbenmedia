@@ -31,9 +31,13 @@
     </dl>
   </div>
 
-  <form class="formulier" id="aanvraag" data-formulier data-actie="{{formulier_actie}}" action="{{formulier_actie_zonder_js}}" method="post" novalidate>
+  <!-- Robots posten naar "action" (hier eigen site, dus nergens heen). Alleen de knop die verschijnt
+       na het juiste stukje gaat naar het echte adres. De eerste, uitgeschakelde knop zorgt dat Enter niets verstuurt. -->
+  <form class="formulier" id="aanvraag" data-formulier action="{{r}}contact/" method="post">
+    <button type="submit" disabled hidden aria-hidden="true" tabindex="-1"></button>
     <input type="hidden" name="_subject" value="Projectaanvraag via de website">
     <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_blacklist" value="{{formulier_blacklist}}">
     <div class="formulier-velden" data-velden>
       <h2>Projectaanvraag</h2>
       <p class="formulier-uitleg">{{formulier_uitleg}}</p>
@@ -84,25 +88,38 @@
         <input id="v-website" name="_honey" type="text" tabindex="-1" autocomplete="off">
       </div>
 
-      <fieldset class="veld menscheck" data-menscheck aria-describedby="fout-mens">
-        <legend>Laatste stap: zet het logo in elkaar</legend>
+      <!-- Menscheck: kies het stukje dat het logo heel maakt. Werkt met alleen HTML en CSS.
+           De keuzes horen bij geen formulier (form="geen"), dus ze worden niet meegestuurd. -->
+      <fieldset class="veld menscheck" data-menscheck>
+        <legend>Laatste stap: welk stukje maakt het logo weer heel?</legend>
+        <p class="sr-only">Voor schermlezers: het ontbrekende stukje is de brede, liggende ruit.</p>
         <div class="mens-paneel">
-          <svg class="mens-logo" viewBox="60 50 420 410" aria-hidden="true" focusable="false">
+          <svg class="mens-logo" viewBox="128 64 284 392" aria-hidden="true" focusable="false">
             <polygon class="mens-gat" points="270,88 350,148 270,206 190,148"/>
             <polygon points="135,145 270,246 405,145 405,350 360,386 360,240 270,306 180,240 180,386 135,350"/>
             <polygon points="212,353 270,394 328,353 328,410 270,450 212,410"/>
-            <polygon class="mens-stuk" data-stuk points="270,88 350,148 270,206 190,148"/>
+            <polygon class="mens-pas mens-pas-1" points="270,76 318,147 270,218 222,147"/>
+            <polygon class="mens-pas mens-pas-2" points="212,96 328,96 328,198 212,198"/>
+            <polygon class="mens-pas mens-pas-3" points="270,88 350,148 270,206 190,148"/>
+            <polygon class="mens-pas mens-pas-4" points="270,86 352,206 188,206"/>
           </svg>
-          <div class="mens-bediening">
-            <label for="v-mens">Schuif het ruitje terug op zijn plek.</label>
-            <input id="v-mens" class="mens-schuif" type="range" min="0" max="100" step="1" value="50" data-schuif aria-describedby="mens-status">
-            <p class="mens-status" id="mens-status" data-mensstatus aria-live="polite">Het logo mist nog een stukje.</p>
+          <div class="mens-keuze">
+            <div class="tegels" data-tegels>
+              <label class="tegel tegel-1"><input type="radio" name="stukje" id="stukje-1" form="geen"><svg viewBox="180 68 180 158" aria-hidden="true" focusable="false"><polygon points="270,76 318,147 270,218 222,147"/></svg><span class="sr-only">Smalle, staande ruit</span></label>
+              <label class="tegel tegel-2"><input type="radio" name="stukje" id="stukje-2" form="geen"><svg viewBox="180 68 180 158" aria-hidden="true" focusable="false"><polygon points="212,96 328,96 328,198 212,198"/></svg><span class="sr-only">Vierkant</span></label>
+              <label class="tegel tegel-3"><input type="radio" name="stukje" id="stukje-3" form="geen"><svg viewBox="180 68 180 158" aria-hidden="true" focusable="false"><polygon points="270,88 350,148 270,206 190,148"/></svg><span class="sr-only">Brede, liggende ruit</span></label>
+              <label class="tegel tegel-4"><input type="radio" name="stukje" id="stukje-4" form="geen"><svg viewBox="180 68 180 158" aria-hidden="true" focusable="false"><polygon points="270,86 352,206 188,206"/></svg><span class="sr-only">Driehoek</span></label>
+            </div>
+            <p class="mens-melding mens-start">Kies het stukje dat precies in het gat past.</p>
+            <p class="mens-melding mens-mis" role="status">Dat stukje past niet. Kies een ander.</p>
+            <p class="mens-melding mens-goed" role="status">Precies. Het logo is weer heel.</p>
           </div>
         </div>
-        <p class="fout" id="fout-mens" hidden></p>
       </fieldset>
 
-      <button class="knop knop-vol knop-breed" type="submit" data-verstuur>Verstuur aanvraag</button>
+      <button class="knop knop-vol knop-breed verstuur-echt" type="submit" formaction="{{formulier_actie_zonder_js}}" data-verstuur>Verstuur aanvraag</button>
+      <button class="knop knop-vol knop-breed verstuur-nog-niet" type="button" popovertarget="kies-eerst" data-nog-niet>Verstuur aanvraag</button>
+      <div class="kies-eerst" id="kies-eerst" popover>Kies eerst het stukje dat in het logo past. Daarna kunt u versturen.</div>
       <p class="formulier-status" data-status role="status" aria-live="polite"></p>
       <p class="klein">Vrijblijvend. Uw gegevens gebruik ik alleen om op uw vraag te reageren. Lees meer in de <a href="{{r}}privacy/">privacyverklaring</a>.</p>
     </div>

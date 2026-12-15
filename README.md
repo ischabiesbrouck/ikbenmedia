@@ -53,7 +53,13 @@ python -m http.server 8800
   altijd in de browser, er opent nooit een e-mailprogramma. Lukt versturen niet, dan blijft alles
   ingevuld staan met een melding om het opnieuw te proberen. Zonder JavaScript post de browser
   direct naar FormSubmit, dat dan zelf een controle en bedankpagina toont.
-  Een menscheck (het ruitje van het logo terugschuiven) houdt spamrobots tegen.
+  Menscheck: de bezoeker kiest het stukje dat het logo heel maakt. Dat werkt met alleen HTML en CSS:
+  de echte verstuurknop (met het FormSubmit-adres) verschijnt pas bij het juiste stukje, het
+  formulier zelf post naar de eigen site (robots komen dus nergens), en Enter verstuurt niets.
+  JavaScript voegt toe: andere volgorde per bezoek, alleen echte klikken tellen, tijdcheck en
+  vangveld. FormSubmit controleert zelf nog het vangveld (`_honey`) en een lijst spamwoorden.
+  Volledig waterdicht kan het niet zonder eigen server: wie het adres uit de code haalt, kan
+  rechtstreeks naar FormSubmit posten.
   Tip: na activeren geeft FormSubmit een geheime code. Zet die in plaats van het e-mailadres in
   `FORMULIER_ACTIE` (`https://formsubmit.co/ajax/<code>`), dan staat uw adres niet in de code.
 - Links naar het formulier kunnen een dienst vooraf aanvinken: `contact/?dienst=huisstijl`
