@@ -25,10 +25,16 @@ Commit en push daarna naar `main`; GitHub Pages zet de site vanzelf online.
 3. Gebruik de foto in een pagina met `<beeld naam="..." alt="Wat er op de foto staat" sizes="...">`.
    `bouw.py` maakt daar een `<picture>` van.
 
-De foto's van de diensten, van Youth for Christ en het bisdom, en de sfeerfoto's (`sfeer-*`) komen
-van Unsplash, met de gratis Unsplash-licentie (ook commercieel gebruik, naamsvermelding niet verplicht).
-De bronpagina's staan in `_bron/beelden/bronnen.json`. Het werk, het portret, het wapen van
-Ludovicus IX en het portret van BoztoprakSolutions zijn eigen beeld.
+De beelden van de diensten, de banden (`beeld-*`) en de tekeningen bij Youth for Christ en het
+bisdom zijn eigen ontwerp, in de huisstijl en met eigen werk. De bron is
+`_bron/beelden/ontwerp/beelden.html`: elk vlak daarin wordt als PNG vastgelegd en daarna als WebP in
+`_bron/beelden/` gezet. Het websitebeeld gebruikt schermafbeeldingen van deze site
+(`ontwerp/site-*.png`, niet in git); maak die opnieuw als de site er anders uitziet.
+
+Alleen de foto van de Grote Markt (`sfeer-markt`) komt van Unsplash, met de gratis Unsplash-licentie
+(ook commercieel gebruik, naamsvermelding niet verplicht). De bronpagina staat in
+`_bron/beelden/bronnen.json`. Het werk, het portret, het wapen van Ludovicus IX en het portret van
+BoztoprakSolutions zijn eigen beeld.
 
 ## Eigen domein koppelen
 

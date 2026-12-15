@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>IkBenMedia, eigen beelden voor de site</title>
+<!-- Bron van de eigen beelden. maak-beelden.mjs maakt van elk vlak een PNG in _bron/beelden/. -->
+<style>
+  @font-face { font-family: "Archivo"; src: url("../../../assets/fonts/archivo.woff2") format("woff2"); font-weight: 300 900; font-stretch: 75% 125%; }
+  :root { --nacht: #121211; --nacht-2: #1A1A18; --nacht-3: #222220; --papier: #EFEDE8; --papier-2: #E5E2DB; --zand: #C4C1B9; --steen: #8E8B84; --rood: #B5532F; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #555; font-family: "Archivo", Arial, sans-serif; display: grid; gap: 60px; padding: 60px; justify-items: start; }
+  .vlak { position: relative; overflow: hidden; }
+  .staand { width: 1600px; height: 2000px; }
+  .band { width: 2800px; height: 1200px; }
+  .vierkant { width: 1200px; height: 1200px; }
+  svg { display: block; }
+  .merk { fill: currentColor; }
+  img { display: block; }
+
+  /* 1 Logo: constructietekening */
+  #logo { background: var(--papier); color: var(--nacht); }
+  #logo .kopje { position: absolute; left: 100px; top: 96px; font-size: 34px; letter-spacing: -.01em; color: var(--steen); }
+  #logo .kopje b { color: var(--nacht); font-weight: 600; }
+  #logo .voet { position: absolute; left: 100px; right: 100px; bottom: 96px; display: flex; justify-content: space-between; font-size: 30px; color: var(--steen); }
+
+  /* 2 Huisstijl: merkbord */
+  #huisstijl { background: var(--nacht-2); padding: 100px; display: grid; grid-template-rows: 860px 1fr 1fr; gap: 40px; }
+  #huisstijl .paneel { border-radius: 28px; position: relative; overflow: hidden; }
+  #huisstijl .letter { background: var(--papier); color: var(--nacht); padding: 56px 64px; display: grid; grid-template-rows: 1fr auto; }
+  #huisstijl .aa { font-size: 560px; line-height: .8; letter-spacing: -.06em; font-weight: 500; font-stretch: 92%; align-self: end; }
+  #huisstijl .naam { display: flex; justify-content: space-between; align-items: end; font-size: 34px; }
+  #huisstijl .gewichten span { margin-left: 28px; color: var(--steen); }
+  #huisstijl .kleuren { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  #huisstijl .kleur { border-radius: 28px; padding: 36px; display: flex; flex-direction: column; justify-content: end; font-size: 30px; }
+  #huisstijl .kleur b { font-size: 38px; font-weight: 600; display: block; margin-bottom: 6px; }
+  #huisstijl .lockups { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  #huisstijl .lockup { border-radius: 28px; display: flex; align-items: center; justify-content: center; gap: 36px; font-size: 84px; letter-spacing: -.035em; }
+  #huisstijl .lockup svg { width: 96px; }
+  #huisstijl .lockup b { font-weight: 700; }
+
+  /* 3 Website: deze site in een browser en op een telefoon */
+  #website { background: var(--papier-2); }
+  #website .venster { position: absolute; left: 100px; top: 150px; width: 1400px; border-radius: 22px; overflow: hidden; background: var(--nacht); box-shadow: 0 30px 70px rgba(18,18,17,.22); }
+  #website .balk { height: 64px; display: flex; align-items: center; padding: 0 28px; background: #2A2A27; }
+  #website .adres { margin: 0 auto; padding: 8px 36px; border-radius: 999px; background: #3A3A36; color: var(--zand); font-size: 24px; }
+  #website .venster img { width: 1400px; }
+  #website .telefoon { position: absolute; right: 110px; bottom: 120px; width: 470px; border-radius: 64px; border: 14px solid #3A3A36; background: var(--nacht); overflow: hidden; box-shadow: 0 30px 70px rgba(18,18,17,.3); }
+  #website .telefoon img { width: 442px; }
+  #website .onder { position: absolute; left: 100px; bottom: 130px; width: 820px; color: var(--nacht); }
+  #website .onder p { font-size: 64px; line-height: 1.05; letter-spacing: -.04em; font-weight: 500; }
+  #website .onder span { display: block; margin-top: 20px; font-size: 32px; color: #6A675F; }
+
+  /* 4 Social media: raster met berichten */
+  #social { background: var(--nacht); padding: 60px 180px; display: grid; grid-template-columns: repeat(2, 600px); grid-auto-rows: 600px; gap: 40px; }
+  #social .post { border-radius: 28px; overflow: hidden; position: relative; }
+  #social .post img { width: 100%; height: 100%; object-fit: cover; }
+  #social .bijschrift { position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 32px; font-size: 30px; color: var(--papier); background: rgba(18,18,17,.82); }
+  #social .tekstpost { padding: 48px; display: flex; flex-direction: column; justify-content: space-between; }
+  #social .tekstpost p { font-size: 62px; line-height: 1.02; letter-spacing: -.04em; font-weight: 500; }
+  #social .tekstpost small { font-size: 28px; display: flex; align-items: center; gap: 16px; }
+  #social .tekstpost small svg { width: 30px; }
+  #social .licht { background: var(--papier); color: var(--nacht); }
+  #social .zand { background: var(--zand); color: var(--nacht); }
+  #social .donker { background: var(--nacht-3); color: var(--papier); }
+  #social .lijst p { font-size: 72px; line-height: 1.08; }
+
+  /* 5 Drukwerk: briefpapier, envelop en flyer op tafel */
+  #drukwerk { background: #B7B3AA; }
+  #drukwerk .vel { position: absolute; box-shadow: 0 24px 50px rgba(18,18,17,.28); }
+  #drukwerk .brief { left: 110px; top: 170px; width: 960px; height: 1358px; background: #FAF9F6; transform: rotate(-4deg); padding: 90px 90px; color: var(--nacht); }
+  #drukwerk .brief .bk { display: flex; justify-content: space-between; align-items: start; }
+  #drukwerk .brief .bk svg { width: 64px; }
+  #drukwerk .brief address { font-style: normal; font-size: 19px; line-height: 1.6; color: #6A675F; text-align: right; }
+  #drukwerk .brief .datum { margin-top: 150px; font-size: 21px; color: #6A675F; }
+  #drukwerk .brief .aanhef { margin-top: 40px; font-size: 22px; }
+  #drukwerk .regel { height: 13px; border-radius: 7px; background: #DCD9D2; margin-top: 22px; }
+  #drukwerk .envelop { left: 520px; top: 1310px; width: 1000px; height: 500px; background: #F4F2EC; transform: rotate(5deg); padding: 54px 60px; }
+  #drukwerk .envelop .afz { display: flex; gap: 18px; align-items: center; font-size: 22px; color: var(--nacht); }
+  #drukwerk .envelop .afz svg { width: 34px; }
+  #drukwerk .envelop .ontv { position: absolute; left: 470px; top: 250px; width: 380px; }
+  #drukwerk .flyer { right: 70px; top: 520px; width: 640px; height: 905px; background: var(--nacht); transform: rotate(3.5deg); color: var(--papier); overflow: hidden; }
+  #drukwerk .flyer .groot { position: absolute; left: 60px; top: -40px; width: 600px; color: #2A2A27; }
+  #drukwerk .flyer div { position: absolute; left: 0; right: 0; bottom: 120px; padding: 0 48px; }
+  #drukwerk .flyer p { font-size: 60px; line-height: 1; letter-spacing: -.04em; font-weight: 500; }
+  #drukwerk .flyer span { display: block; margin-top: 22px; font-size: 24px; color: var(--zand); }
+  #drukwerk .flyer svg { position: absolute; right: 48px; bottom: 44px; width: 54px; }
+
+  /* 6 Video en advies: trainingsvideo met dia's */
+  #video { background: var(--nacht); padding: 0 100px; display: flex; flex-direction: column; justify-content: center; gap: 44px; color: var(--papier); }
+  #video .speler { border-radius: 28px; overflow: hidden; background: var(--papier); color: var(--nacht); }
+  #video .dia { height: 1060px; padding: 72px 80px; position: relative; display: flex; flex-direction: column; justify-content: end; }
+  #video .dia svg.m { position: absolute; right: 80px; top: 72px; width: 70px; }
+  #video .dia small { font-size: 34px; color: #6A675F; }
+  #video .dia p { margin-top: 18px; font-size: 118px; line-height: .98; letter-spacing: -.045em; font-weight: 500; }
+  #video .bediening { display: flex; align-items: center; gap: 28px; padding: 26px 36px; background: var(--nacht-3); color: var(--zand); font-size: 26px; }
+  #video .bediening svg { width: 34px; fill: var(--papier); }
+  #video .spoor { flex: 1; height: 8px; border-radius: 4px; background: #44443F; position: relative; }
+  #video .spoor::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 38%; border-radius: 4px; background: var(--papier); }
+  #video .dias { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  #video .mini { border-radius: 18px; height: 260px; padding: 26px 30px; display: flex; flex-direction: column; justify-content: end; font-size: 36px; line-height: 1.05; letter-spacing: -.03em; font-weight: 500; }
+  #video .mini small { font-size: 22px; font-weight: 400; color: inherit; opacity: .7; margin-bottom: 10px; letter-spacing: 0; }
+  #video .mini.a { background: var(--zand); color: var(--nacht); }
+  #video .mini.b { background: var(--nacht-3); outline: 3px solid var(--papier); outline-offset: -3px; }
+  #video .mini.c { background: var(--nacht-2); }
+
+  /* 7 Letters: proefvel van de letter */
+  #letters { background: var(--nacht); color: var(--papier); display: grid; grid-template-columns: 1240px 1fr; align-items: center; padding: 0 140px; gap: 80px; }
+  #letters .ag { font-size: 900px; line-height: .78; letter-spacing: -.07em; font-weight: 500; font-stretch: 92%; }
+  #letters .rechts { display: grid; gap: 34px; }
+  #letters .rechts .l { font-size: 92px; letter-spacing: -.03em; line-height: 1.05; }
+  #letters .rechts .klein { font-size: 34px; color: var(--steen); }
+  #letters .w3 { font-weight: 300; } #letters .w5 { font-weight: 500; } #letters .w7 { font-weight: 700; } #letters .w9 { font-weight: 900; }
+
+  /* 8 Werkwijze: van schets tot logo */
+  #proces { background: var(--papier); color: var(--nacht); display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; padding: 0 120px; gap: 40px; }
+  #proces figure { display: grid; gap: 40px; justify-items: center; }
+  #proces svg { width: 320px; height: 420px; overflow: visible; }
+  #proces figcaption { font-size: 44px; letter-spacing: -.02em; }
+  #proces figcaption span { color: var(--steen); margin-right: 14px; }
+
+  /* 9 en 10 Relaties: lijntekeningen */
+  #yfc { background: var(--zand); }
+  #bisdom { background: var(--nacht-3); }
+  #yfc svg, #bisdom svg { position: absolute; inset: 0; }
+
+  /* 11 Kennismaking: agendakaart */
+  #afspraak { background: var(--zand); padding: 150px 130px; }
+  #afspraak .kaart { height: 100%; border-radius: 40px; background: var(--papier); color: var(--nacht); padding: 90px; display: flex; flex-direction: column; box-shadow: 0 30px 70px rgba(18,18,17,.18); }
+  #afspraak .kop { display: flex; justify-content: space-between; align-items: start; font-size: 34px; color: var(--steen); }
+  #afspraak .kop svg { width: 70px; color: var(--nacht); }
+  #afspraak h2 { margin-top: 60px; font-size: 128px; line-height: .95; letter-spacing: -.045em; font-weight: 500; }
+  #afspraak ul { list-style: none; margin-top: auto; }
+  #afspraak li { display: flex; align-items: center; gap: 34px; padding: 34px 0; border-top: 2px solid #D6D3CB; font-size: 44px; letter-spacing: -.015em; }
+  #afspraak li i { width: 46px; height: 46px; border-radius: 50%; border: 3px solid var(--nacht); flex: none; }
+  #afspraak li.af i { background: var(--nacht); }
+
+  /* 12 Toepassingen: het merk op verschillende dragers */
+  #toepassing { background: var(--zand); }
+  #toepassing .ding { position: absolute; box-shadow: 0 26px 60px rgba(18,18,17,.22); display: flex; align-items: center; justify-content: center; }
+  #toepassing .sticker { left: 210px; top: 330px; width: 560px; height: 560px; border-radius: 50%; background: var(--papier); color: var(--nacht); transform: rotate(-8deg); }
+  #toepassing .sticker svg { width: 230px; }
+  #toepassing .icoon { left: 900px; top: 420px; width: 380px; height: 380px; border-radius: 88px; background: var(--nacht); color: var(--papier); }
+  #toepassing .icoon svg { width: 170px; }
+  #toepassing .bord { left: 1430px; top: 360px; width: 1170px; height: 480px; border-radius: 28px; background: var(--nacht); color: var(--papier); gap: 54px; font-size: 150px; letter-spacing: -.04em; }
+  #toepassing .bord svg { width: 150px; }
+  #toepassing .bord b { font-weight: 700; }
+  #toepassing p { position: absolute; left: 210px; bottom: 110px; font-size: 40px; color: #4E4C46; }
+
+  /* 13 Contact: briefkaart */
+  #kaart { background: var(--nacht); }
+  #kaart .kaartje { position: absolute; left: 150px; top: 330px; width: 1300px; height: 1340px; background: var(--papier); color: var(--nacht); border-radius: 18px; transform: rotate(-3deg); padding: 90px; box-shadow: 0 30px 80px rgba(0,0,0,.45); }
+  #kaart .zegel { position: absolute; right: 90px; top: 90px; width: 250px; height: 300px; border: 4px dashed var(--steen); border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+  #kaart .zegel svg { width: 140px; }
+  #kaart h2 { font-size: 150px; line-height: .92; letter-spacing: -.05em; font-weight: 500; font-stretch: 92%; margin-top: 40px; }
+  #kaart .scheiding { position: absolute; left: 90px; right: 90px; top: 760px; border-top: 3px solid #D6D3CB; }
+  #kaart .tekst { position: absolute; left: 90px; top: 830px; width: 560px; }
+  #kaart .adres { position: absolute; right: 90px; top: 900px; width: 470px; }
+  #kaart .regel { height: 14px; border-radius: 7px; background: #DCD9D2; margin-top: 30px; }
+  #kaart .adres .regel { background: #C9C6BE; margin-top: 52px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs><g id="m">
+    <polygon points="270,88 350,148 270,206 190,148"/>
+    <polygon points="135,145 270,246 405,145 405,350 360,386 360,240 270,306 180,240 180,386 135,350"/>
+    <polygon points="212,353 270,394 328,353 328,410 270,450 212,410"/>
+  </g></defs>
+</svg>
+
+<!-- 1 -->
+<div class="vlak staand" id="logo">
+  <p class="kopje"><b>IkBenMedia</b>, beeldmerk</p>
+  <svg width="1600" height="2000" viewBox="0 0 1600 2000">
+    <defs><pattern id="ruit" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M80 0H0V80" fill="none" stroke="#121211" stroke-opacity=".07" stroke-width="2"/></pattern></defs>
+    <rect width="1600" height="2000" fill="url(#ruit)"/>
+    <g transform="translate(374 439) scale(3) translate(-128 -82)">
+      <g fill="#121211">
+        <polygon points="270,88 350,148 270,206 190,148"/>
+        <polygon points="135,145 270,246 405,145 405,350 360,386 360,240 270,306 180,240 180,386 135,350"/>
+        <polygon points="212,353 270,394 328,353 328,410 270,450 212,410"/>
+      </g>
+      <g fill="none" stroke="#B5532F" stroke-width="1.6" vector-effect="non-scaling-stroke">
+        <circle cx="270" cy="269" r="196" stroke-dasharray="6 6"/>
+        <line x1="60" y1="89" x2="480" y2="403"/>
+        <line x1="480" y1="89" x2="60" y2="403"/>
+        <line x1="270" y1="20" x2="270" y2="462"/>
+        <line x1="60" y1="145" x2="480" y2="145"/>
+        <line x1="60" y1="386" x2="480" y2="386"/>
+        <circle cx="270" cy="88" r="9"/><circle cx="135" cy="145" r="9"/><circle cx="405" cy="145" r="9"/>
+        <circle cx="270" cy="246" r="9"/><circle cx="270" cy="394" r="9"/><circle cx="270" cy="306" r="9"/>
+        <path d="M 175 145 A 40 40 0 0 1 167 169"/>
+      </g>
+      <g fill="#B5532F" font-family="Archivo" font-size="11">
+        <text x="182" y="168">37°</text>
+        <text x="446" y="140">145</text>
+        <text x="446" y="381">386</text>
+      </g>
+      <g stroke="#8E8B84" stroke-width="1.6" vector-effect="non-scaling-stroke" fill="none">
+        <line x1="135" y1="478" x2="405" y2="478"/><line x1="135" y1="470" x2="135" y2="486"/><line x1="405" y1="470" x2="405" y2="486"/>
+      </g>
+      <text x="270" y="500" fill="#8E8B84" font-family="Archivo" font-size="12" text-anchor="middle">270</text>
+    </g>
+  </svg>
+  <div class="voet"><span>Constructie op een raster</span><span>Verhouding 1 : 1,32</span></div>
+</div>
+
+<!-- 2 -->
+<div class="vlak staand" id="huisstijl">
+  <div class="paneel letter">
+    <div class="aa">Aa</div>
+    <div class="naam"><b>Archivo</b><span class="gewichten"><span style="font-weight:300">Licht</span><span style="font-weight:400">Normaal</span><span style="font-weight:600">Halfvet</span><span style="font-weight:800">Vet</span></span></div>
+  </div>
+  <div class="kleuren">
+    <div class="kleur" style="background:#121211;color:#EFEDE8;outline:2px solid #33332F;outline-offset:-2px"><b>Nacht</b>#121211</div>
+    <div class="kleur" style="background:#EFEDE8;color:#121211"><b>Papier</b>#EFEDE8</div>
+    <div class="kleur" style="background:#C4C1B9;color:#121211"><b>Zand</b>#C4C1B9</div>
+    <div class="kleur" style="background:#8E8B84;color:#121211"><b>Steen</b>#8E8B84</div>
+  </div>
+  <div class="lockups">
+    <div class="lockup" style="background:#EFEDE8;color:#121211"><svg viewBox="128 82 284 374" class="merk"><use href="#m"/></svg><span>Ik<b>Ben</b>Media</span></div>
+    <div class="lockup" style="background:#121211;color:#EFEDE8;outline:2px solid #33332F;outline-offset:-2px"><svg viewBox="128 82 284 374" class="merk"><use href="#m"/></svg><span>Ik<b>Ben</b>Media</span></div>
+  </div>
+</div>
+
+<!-- 3 -->
+<div class="vlak staand" id="website">
+  <div class="venster">
+    <div class="balk"><span class="adres">ischabiesbrouck.github.io/ikbenmedia</span></div>
+    <img src="site-desktop.png" alt="">
+  </div>
+  <div class="onder"><p>Ontworpen en gebouwd door IkBenMedia.</p><span>Deze website, op een groot scherm en op een telefoon.</span></div>
+  <div class="telefoon"><img src="site-mobiel.png" alt=""></div>
+</div>
+
+<!-- 4 -->
+<div class="vlak staand" id="social">
+  <div class="post"><img src="../../../assets/img/project-legacyjewelry-1080.webp" alt=""><div class="bijschrift">Nieuw logo voor LegacyJewelry</div></div>
+  <div class="post tekstpost licht"><p>Een paar zinnen is genoeg om te beginnen.</p><small><svg viewBox="128 82 284 374" class="merk"><use href="#m"/></svg>IkBenMedia</small></div>
+  <div class="post tekstpost donker lijst"><p>Logo<br>Huisstijl<br>Website<br>Drukwerk</p><small><svg viewBox="128 82 284 374" class="merk"><use href="#m"/></svg>Grafisch ontwerp in Haarlem</small></div>
+  <div class="post"><img src="../sfeer-markt.webp" alt="" style="object-position:30% 50%"><div class="bijschrift">Gewoon in Haarlem</div></div>
+  <div class="post tekstpost zand"><p>Kies één lettertype en houd het vast.</p><small>Tip 3 van 10</small></div>
+  <div class="post"><img src="../../../assets/img/project-litewatch-784.webp" alt=""><div class="bijschrift">Ontwerpstudie LiteWatch</div></div>
+</div>
+
+<!-- 5 -->
+<div class="vlak staand" id="drukwerk">
+  <div class="vel brief">
+    <div class="bk"><svg viewBox="128 82 284 374" class="merk" style="color:#121211"><use href="#m"/></svg><address>IkBenMedia<br>Voorbeeldstraat 1<br>1234 AB Haarlem<br>06 28 35 12 90</address></div>
+    <p class="datum">Haarlem, 15 december 2026</p>
+    <p class="aanhef">Beste lezer,</p>
+    <div class="regel" style="width:96%"></div><div class="regel" style="width:100%"></div><div class="regel" style="width:91%"></div><div class="regel" style="width:64%"></div>
+    <div class="regel" style="width:98%;margin-top:48px"></div><div class="regel" style="width:94%"></div><div class="regel" style="width:100%"></div><div class="regel" style="width:88%"></div><div class="regel" style="width:42%"></div>
+    <div class="regel" style="width:97%;margin-top:48px"></div><div class="regel" style="width:76%"></div>
+    <div class="regel" style="width:30%;margin-top:70px"></div>
+  </div>
+  <div class="vel flyer">
+    <svg viewBox="128 82 284 374" class="merk groot"><use href="#m"/></svg>
+    <div><p>Grafisch ontwerp in Haarlem</p><span>Logo's, huisstijlen, websites en drukwerk</span></div>
+    <svg viewBox="128 82 284 374" class="merk"><use href="#m"/></svg>
+  </div>
+  <div class="vel envelop">
+    <div class="afz"><svg viewBox="128 82 284 374" class="merk"><use href="#m"/></svg>IkBenMedia, Voorbeeldstraat 1, 1234 AB Haarlem</div>
+    <div class="ontv"><div class="regel" style="width:70%"></div><div class="regel" style="width:100%"></div><div class="regel" style="width:84%"></div></div>
+  </div>
+</div>
+
+<!-- 6 -->
+<div class="vlak staand" id="video">
+  <div class="speler">
+    <div class="dia">
+      <svg viewBox="128 82 284 374" class="merk m"><use href="#m"/></svg>
+      <small>Training, deel 2</small>
+      <p>Werken met<br>uw huisstijl</p>
+    </div>
+    <div class="bediening">
+      <svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg>
+      <span>12:40</span><div class="spoor"></div><span>33:15</span>
+    </div>
+  </div>
+  <div class="dias">
+    <div class="mini a"><small>Deel 1</small>Kleuren en letters</div>
+    <div class="mini b"><small>Deel 2</small>Social media</div>
+    <div class="mini c"><small>Deel 3</small>Drukwerk</div>
+  </div>
+</div>
+
+<!-- 7 -->
+<div class="vlak band" id="letters">
+  <div class="ag">Ag</div>
+  <div class="rechts">
+    <p class="klein">Archivo, de letter van IkBenMedia</p>
+    <p class="l w3">Ordenen tot het klopt</p>
+    <p class="l w5">Ordenen tot het klopt</p>
+    <p class="l w7">Ordenen tot het klopt</p>
+    <p class="klein">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz 0123456789</p>
+  </div>
+</div>
+
+<!-- 8 -->
+<div class="vlak band" id="proces">
+  <figure>
+    <svg viewBox="110 70 320 400"><g fill="none" stroke="#6A675F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="268,92 347,150 272,203 193,146" transform="rotate(-2 270 150)"/>
+      <polygon points="273,85 352,146 268,209 188,150" stroke-opacity=".5"/>
+      <polygon points="138,148 268,243 402,142 407,346 362,390 357,243 272,303 182,238 177,383 132,352"/>
+      <polygon points="133,142 272,249 409,149 402,354" stroke-opacity=".45"/>
+      <polygon points="215,350 268,397 330,350 326,407 272,452 210,413" transform="rotate(2 270 400)"/>
+    </g></svg>
+    <figcaption><span>1</span>Schets</figcaption>
+  </figure>
+  <figure>
+    <svg viewBox="110 70 320 400"><g fill="none" stroke="#121211" stroke-width="2.4" stroke-linejoin="round">
+      <polygon points="270,88 350,148 270,206 190,148"/>
+      <polygon points="135,145 270,246 405,145 405,350 360,386 360,240 270,306 180,240 180,386 135,350"/>
+      <polygon points="212,353 270,394 328,353 328,410 270,450 212,410"/>
+    </g></svg>
+    <figcaption><span>2</span>Vormen</figcaption>
+  </figure>
+  <figure>
+    <svg viewBox="110 70 320 400"><g fill="none" stroke="#B5532F" stroke-width="1.6"><circle cx="270" cy="269" r="190" stroke-dasharray="5 5"/><line x1="270" y1="60" x2="270" y2="470"/><line x1="100" y1="145" x2="440" y2="145"/></g>
+      <g fill="none" stroke="#121211" stroke-width="2.4" stroke-linejoin="round">
+      <polygon points="270,88 350,148 270,206 190,148"/>
+      <polygon points="135,145 270,246 405,145 405,350 360,386 360,240 270,306 180,240 180,386 135,350"/>
+      <polygon points="212,353 270,394 328,353 328,410 270,450 212,410"/>
+    </g></svg>
+    <figcaption><span>3</span>Verhoudingen</figcaption>
+  </figure>
+  <figure>
+    <svg viewBox="110 70 320 400"><g fill="#8E8B84">
+      <polygon points="270,88 350,148 270,206 190,148"/>
+      <polygon points="135,145 270,246 405,145 405,350 360,386 360,240 270,306 180,240 180,386 135,350"/>
+      <polygon points="212,353 270,394 328,353 328,410 270,450 212,410"/>
+    </g></svg>
+    <figcaption><span>4</span>Uitwerken</figcaption>
+  </figure>
+  <figure>
+    <svg viewBox="110 70 320 400"><g fill="#121211">
+      <polygon points="270,88 350,148 270,206 190,148"/>
+      <polygon points="135,145 270,246 405,145 405,350 360,386 360,240 270,306 180,240 180,386 135,350"/>
+      <polygon points="212,353 270,394 328,353 328,410 270,450 212,410"/>
+    </g></svg>
+    <figcaption><span>5</span>Klaar</figcaption>
+  </figure>
+</div>
+
+<!-- 9 -->
+<div class="vlak vierkant" id="yfc">
+  <!-- Doel met net en een bal, in lijnen -->
+  <svg width="1200" height="1200" viewBox="0 0 1200 1200" fill="none" stroke="#121211" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <line x1="80" y1="900" x2="1120" y2="900"/>
+    <path d="M250 900 V380 H950 V900"/>
+    <g stroke-width="2.5" stroke-opacity=".5">
+      <path d="M330 380 L360 860 M430 380 L450 870 M530 380 L540 875 M630 380 L630 875 M730 380 L720 875 M830 380 L810 870 M920 380 L900 860"/>
+      <path d="M250 480 Q600 520 950 480 M250 580 Q600 625 950 580 M250 680 Q600 728 950 680 M250 780 Q600 830 950 780"/>
+    </g>
+    <circle cx="745" cy="810" r="90" fill="#EFEDE8"/>
+    <polygon points="745,772 781,798 767,840 723,840 709,798" fill="#121211"/>
+    <path d="M745 772 V722 M781 798 L828 783 M767 840 L795 880 M723 840 L695 880 M709 798 L662 783"/>
+  </svg>
+</div>
+
+<!-- 10 -->
+<div class="vlak vierkant" id="bisdom">
+  <!-- Gotisch venster met maaswerk, in lijnen -->
+  <svg width="1200" height="1200" viewBox="0 0 1200 1200" fill="none" stroke="#EFEDE8" stroke-width="6" stroke-linejoin="round">
+    <path d="M380 1000 V520 Q380 280 600 170 Q820 280 820 520 V1000 Z"/>
+    <path d="M412 1000 V530 Q412 312 600 210 Q788 312 788 530 V1000" stroke-opacity=".35" stroke-width="3"/>
+    <path d="M440 1000 V640 Q440 520 520 470 Q600 520 600 640 V1000 M600 1000 V640 Q600 520 680 470 Q760 520 760 640 V1000"/>
+    <circle cx="600" cy="370" r="82"/>
+    <path d="M600 288 V452 M518 370 H682 M542 312 L658 428 M658 312 L542 428" stroke-width="3" stroke-opacity=".6"/>
+    <path d="M440 760 H600 M600 760 H760 M440 880 H760" stroke-width="3" stroke-opacity=".45"/>
+    <line x1="300" y1="1000" x2="900" y2="1000"/>
+    <line x1="330" y1="1040" x2="870" y2="1040" stroke-opacity=".5"/>
+  </svg>
+</div>
+
+<!-- 11 -->
+<div class="vlak staand" id="afspraak">
+  <div class="kaart">
+    <div class="kop"><span>Kennismaking</span><svg viewBox="128 82 284 374" class="merk"><use href="#m"/></svg></div>
+    <h2>Bij u of online.</h2>
+    <ul>
+      <li class="af"><i></i>Wat doet u, en voor wie?</li>
+      <li class="af"><i></i>Wat moet het opleveren?</li>
+      <li><i></i>Wanneer moet het klaar zijn?</li>
+      <li><i></i>Welk budget heeft u in gedachten?</li>
+    </ul>
+  </div>
+</div>
+
+<!-- 12 -->
+<div class="vlak band" id="toepassing">
+  <div class="ding sticker"><svg viewBox="128 82 284 374" class="merk"><use href="#m"/></svg></div>
+  <div class="ding icoon"><svg viewBox="128 82 284 374" class="merk"><use href="#m"/></svg></div>
+  <div class="ding bord"><svg viewBox="128 82 284 374" class="merk"><use href="#m"/></svg><span>Ik<b>Ben</b>Media</span></div>
+  <p>Eén merk, op elke plek hetzelfde</p>
+</div>
+
+<!-- 13 -->
+<div class="vlak staand" id="kaart">
+  <div class="kaartje">
+    <div class="zegel"><svg viewBox="128 82 284 374" class="merk"><use href="#m"/></svg></div>
+    <p style="font-size:36px;color:#8E8B84">Briefkaart</p>
+    <h2>Groeten<br>uit Haarlem</h2>
+    <div class="scheiding"></div>
+    <div class="tekst"><div class="regel" style="width:100%"></div><div class="regel" style="width:92%"></div><div class="regel" style="width:97%"></div><div class="regel" style="width:58%"></div><div class="regel" style="width:34%;margin-top:60px"></div></div>
+    <div class="adres"><div class="regel" style="width:80%"></div><div class="regel" style="width:100%"></div><div class="regel" style="width:66%"></div></div>
+  </div>
+</div>
+</body>
+</html>

@@ -33,14 +33,14 @@
    480,
    800
   ],
-  "verhouding": 0.8002
+  "verhouding": 0.8
  },
  "dienst-huisstijl": {
   "breedtes": [
    480,
    800
   ],
-  "verhouding": 0.8001
+  "verhouding": 0.8
  },
  "dienst-website": {
   "breedtes": [
@@ -96,13 +96,6 @@
   ],
   "verhouding": 1.0
  },
- "sfeer-spaarne": {
-  "breedtes": [
-   480,
-   800
-  ],
-  "verhouding": 0.8
- },
  "sfeer-markt": {
   "breedtes": [
    800,
@@ -111,35 +104,42 @@
   ],
   "verhouding": 2.3337
  },
- "sfeer-schetsen": {
+ "beeld-letters": {
   "breedtes": [
    800,
    1400,
    2000
   ],
-  "verhouding": 2.3337
+  "verhouding": 2.3333
  },
- "sfeer-letters": {
+ "beeld-proces": {
   "breedtes": [
    800,
    1400,
    2000
   ],
-  "verhouding": 2.3337
+  "verhouding": 2.3333
  },
- "sfeer-gesprek": {
+ "beeld-toepassing": {
+  "breedtes": [
+   800,
+   1400,
+   2000
+  ],
+  "verhouding": 2.3333
+ },
+ "beeld-afspraak": {
   "breedtes": [
    480,
    800
   ],
   "verhouding": 0.8
  },
- "sfeer-loep": {
+ "beeld-kaart": {
   "breedtes": [
-   800,
-   1400,
-   2000
+   480,
+   800
   ],
-  "verhouding": 2.3337
+  "verhouding": 0.8
  }
 }

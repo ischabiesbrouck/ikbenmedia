@@ -16,30 +16,30 @@ BRON = MAP / "_bron" / "beelden"
 DOEL = MAP / "assets" / "img"
 
 # naam: (bronbestand, verhouding b/h of None, breedtes[, (focus x, focus y)])
-# De foto's dienst-*, relatie-yfc, relatie-bisdom en sfeer-* komen van Unsplash
-# (gratis licentie, ook voor commercieel gebruik). De bronpagina's staan in
-# _bron/beelden/bronnen.json.
+# dienst-*, beeld-*, relatie-yfc en relatie-bisdom zijn eigen ontwerp: de bron is
+# _bron/beelden/ontwerp/beelden.html. Alleen sfeer-markt komt van Unsplash
+# (gratis licentie); de bronpagina staat in _bron/beelden/bronnen.json.
 BEELDEN = {
     "project-legacyjewelry": ("project-legacyjewelry-1280.webp", 1, [560, 820, 1080]),
     "project-litewatch": ("project-litewatch-784.webp", 1, [480, 784]),
     "project-litebox": ("project-litebox-1024.webp", 1, [480, 960]),
     "ischa-portret": ("ischa-portret-854.webp", None, [480, 854]),
-    "dienst-logo": ("dienst-logo.webp", 4 / 5, [480, 800], (.42, .5)),
-    "dienst-huisstijl": ("dienst-huisstijl.webp", 4 / 5, [480, 800], (.5, .5)),
+    "dienst-logo": ("dienst-logo.webp", 4 / 5, [480, 800]),
+    "dienst-huisstijl": ("dienst-huisstijl.webp", 4 / 5, [480, 800]),
     "dienst-website": ("dienst-website.webp", 4 / 5, [480, 800]),
-    "dienst-social": ("dienst-social.webp", 4 / 5, [480, 800], (.5, .45)),
-    "dienst-drukwerk": ("dienst-drukwerk.webp", 4 / 5, [480, 800], (.38, .5)),
-    "dienst-meer": ("dienst-meer.webp", 4 / 5, [480, 800], (.5, .5)),
+    "dienst-social": ("dienst-social.webp", 4 / 5, [480, 800]),
+    "dienst-drukwerk": ("dienst-drukwerk.webp", 4 / 5, [480, 800]),
+    "dienst-meer": ("dienst-meer.webp", 4 / 5, [480, 800]),
     "relatie-ludovicus": ("relatie-ludovicus.webp", 1, [400]),
-    "relatie-yfc": ("relatie-yfc.webp", 1, [480, 800], (.45, .5)),
+    "relatie-yfc": ("relatie-yfc.webp", 1, [480, 800]),
     "relatie-boztoprak": ("relatie-boztoprak-400.webp", 1, [400]),
-    "relatie-bisdom": ("relatie-bisdom.webp", 1, [480, 800], (.5, .5)),
-    "sfeer-spaarne": ("sfeer-spaarne.webp", 4 / 5, [480, 800], (.5, .55)),
+    "relatie-bisdom": ("relatie-bisdom.webp", 1, [480, 800]),
     "sfeer-markt": ("sfeer-markt.webp", 21 / 9, [800, 1400, 2000], (.5, .5)),
-    "sfeer-schetsen": ("sfeer-schetsen.webp", 21 / 9, [800, 1400, 2000], (.5, .6)),
-    "sfeer-letters": ("sfeer-letters.webp", 21 / 9, [800, 1400, 2000], (.5, .5)),
-    "sfeer-gesprek": ("sfeer-gesprek.webp", 4 / 5, [480, 800], (.5, .55)),
-    "sfeer-loep": ("sfeer-loep.webp", 21 / 9, [800, 1400, 2000], (.5, .55)),
+    "beeld-letters": ("beeld-letters.webp", 21 / 9, [800, 1400, 2000]),
+    "beeld-proces": ("beeld-proces.webp", 21 / 9, [800, 1400, 2000]),
+    "beeld-toepassing": ("beeld-toepassing.webp", 21 / 9, [800, 1400, 2000]),
+    "beeld-afspraak": ("beeld-afspraak.webp", 4 / 5, [480, 800]),
+    "beeld-kaart": ("beeld-kaart.webp", 4 / 5, [480, 800]),
 }
 
 

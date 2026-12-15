@@ -1,3 +1,6 @@
 # Alleen lokaal, niet online zetten
 visitekaartje/
 banners/
+
+# Tussenbestanden voor de eigen beelden
+_bron/beelden/ontwerp/site-*.png
