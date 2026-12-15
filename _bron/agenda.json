@@ -1,0 +1,23 @@
+{
+  "_uitleg": [
+    "Hier staan de tijden waarop bezoekers een gesprek kunnen aanvragen. Na een wijziging: python bouw.py, daarna online zetten.",
+    "tijden: per weekdag de blokken waarin u beschikbaar bent, als \"09:30-12:00\". Een lege lijst betekent: die dag niet.",
+    "vrije_dagen: datums waarop u er niet bent (vakantie, feestdagen), als \"2026-12-25\".",
+    "bezet: tijden die al geboekt zijn, als \"2026-12-17 10:30\". Zet een bevestigde afspraak hier, dan kan niemand anders die tijd nog kiezen.",
+    "duur_minuten: hoe lang een gesprek duurt. dagen_vooruit: hoe ver vooruit men kan boeken. uren_vooraf: hoeveel uur van tevoren minimaal."
+  ],
+  "duur_minuten": 30,
+  "dagen_vooruit": 28,
+  "uren_vooraf": 18,
+  "tijden": {
+    "maandag": ["09:30-12:00", "13:30-17:00"],
+    "dinsdag": ["09:30-12:00", "13:30-17:00"],
+    "woensdag": ["13:30-17:00"],
+    "donderdag": ["09:30-12:00", "13:30-17:00"],
+    "vrijdag": ["09:30-12:00"],
+    "zaterdag": [],
+    "zondag": []
+  },
+  "vrije_dagen": ["2026-12-24", "2026-12-25", "2026-12-26", "2026-12-31", "2027-01-01"],
+  "bezet": []
+}

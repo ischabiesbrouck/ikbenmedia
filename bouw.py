@@ -318,7 +318,7 @@ def offerte_blok(sleutel):
 ACTIEBALK = (
     '<div class="actiebalk" data-actiebalk>'
     '<a class="knop knop-lijn" href="tel:+31628351290">Bellen</a>'
-    '<a class="knop knop-vol" href="{{r}}contact/">Plan een kennismaking</a>'
+    '<a class="knop knop-vol" href="{{r}}afspraak/">Plan een kennismaking</a>'
     '</div>'
 )
 
@@ -326,9 +326,18 @@ ACTIEBALK = (
 def bouw():
     opmaak = (SRC / "opmaak.html").read_text(encoding="utf-8")
     css_bron = compacte_css((SRC / "stijl.css").read_text(encoding="utf-8"))
-    (MAP / "assets" / "js" / "main.js").write_text(
-        compacte_js((SRC / "main.js").read_text(encoding="utf-8")), encoding="utf-8", newline="\n")
-    js_v = versie("assets/js/main.js")
+    # main.js staat op elke pagina; afspraak.js en gesprek.js alleen op hun eigen pagina
+    js_versies = {}
+    for naam in ("main", "afspraak", "gesprek"):
+        (MAP / "assets" / "js" / f"{naam}.js").write_text(
+            compacte_js((SRC / f"{naam}.js").read_text(encoding="utf-8")), encoding="utf-8", newline="\n")
+        js_versies[naam] = versie(f"assets/js/{naam}.js")
+    js_versies["peerjs"] = versie("assets/js/peerjs.min.js")
+    js_v = js_versies["main"]
+    # Beschikbare tijden voor de afsprakenpagina (zie _bron/agenda.json)
+    agenda = json.loads((SRC / "agenda.json").read_text(encoding="utf-8"))
+    agenda = {k: v for k, v in agenda.items() if not k.startswith("_")}
+    agenda_json = json.dumps(agenda, ensure_ascii=False).replace("</", "<\\/")
     pad_basis = urlparse(BASIS_URL).path
     # De opmaak en stijl gelden voor elke pagina: telt mee voor 'laatst gewijzigd'
     gedeeld = max((SRC / "opmaak.html").stat().st_mtime, (SRC / "stijl.css").stat().st_mtime)
@@ -348,6 +357,10 @@ def bouw():
         inhoud = OFFERTE_TAG.sub(lambda m: offerte_blok(m.group(1)), inhoud)
         inhoud = inhoud.replace("{{formulier_actie_zonder_js}}", html.escape(FORMULIER_ACTIE_ZONDER_JS))
         inhoud = inhoud.replace("{{formulier_blacklist}}", html.escape(FORMULIER_BLACKLIST))
+        inhoud = inhoud.replace("{{formulier_actie}}", html.escape(FORMULIER_ACTIE))
+        inhoud = inhoud.replace("{{agenda}}", agenda_json)
+        for naam, v in js_versies.items():
+            inhoud = inhoud.replace("{{js_" + naam + "_v}}", v)
         inhoud = inhoud.replace("{{formulier_uitleg}}",
             "Vul in wat u weet. U krijgt meestal binnen twee werkdagen antwoord.")
         beelden_op_pagina = [lees_attrs(m.group(1))["naam"] for m in BEELD_TAG.finditer(inhoud)]
@@ -364,7 +377,7 @@ def bouw():
             "titel": html.escape(meta["titel"]),
             "omschrijving": html.escape(meta["omschrijving"]),
             "canonical": url,
-            "robots": "noindex" if is_404 else "index, follow, max-image-preview:large",
+            "robots": "noindex" if is_404 or meta.get("noindex") else "index, follow, max-image-preview:large",
             "og_type": "website",
             "og_beeld": BASIS_URL + "assets/img/og-ikbenmedia.jpg",
             "jsonld": structured_data(meta, url),
@@ -376,8 +389,8 @@ def bouw():
             "pad_basis": pad_basis,
             "js_v": js_v,
             "jaar": str(date.today().year),
-            # Vaste actiebalk op mobiel; niet op de contactpagina zelf
-            "actiebalk": "" if meta.get("sectie") == "contact" else ACTIEBALK,
+            # Vaste actiebalk op mobiel; niet op de contactpagina, de afsprakenpagina en het videogesprek
+            "actiebalk": "" if meta.get("sectie") == "contact" or meta.get("geen_actiebalk") else ACTIEBALK,
         }
         pagina = opmaak
         for sleutel, waarde in vervang.items():
@@ -390,7 +403,7 @@ def bouw():
         doel.write_text(pagina, encoding="utf-8", newline="\n")
         print("gebouwd:", doel.relative_to(MAP))
 
-        if not is_404:
+        if not is_404 and not meta.get("noindex"):
             sitemap.append((url, meta["_gewijzigd"], meta.get("prioriteit", "0.7"), beelden_op_pagina))
 
     regels = ['<?xml version="1.0" encoding="UTF-8"?>',

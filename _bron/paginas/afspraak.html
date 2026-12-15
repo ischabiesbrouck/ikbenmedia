@@ -1,0 +1,134 @@
+<!--meta
+{
+  "pad": "afspraak/",
+  "titel": "Plan een gesprek | IkBenMedia, grafisch ontwerp in Haarlem",
+  "omschrijving": "Plan online een kennismaking met IkBenMedia. Kies een dag en tijd voor een videogesprek of een telefoongesprek. Het eerste gesprek kost niets.",
+  "sectie": "contact",
+  "prioriteit": "0.8",
+  "geen_actiebalk": true,
+  "kruimels": [["Plan een gesprek", null]]
+}
+-->
+<script type="application/json" id="agenda-gegevens">{{agenda}}</script>
+
+<div class="wrap contact-raster">
+  <div class="contact-info">
+    <h1>Plan een gesprek</h1>
+    <p class="dienst-intro">Kies een dag en een tijd die u past. Een kennismaking duurt een halfuur en kost niets. We praten via video op deze site, of ik bel u.</p>
+
+    <dl class="gegevens">
+      <div>
+        <dt>Liever meteen bellen?</dt>
+        <dd><a href="tel:+31628351290">06 28 35 12 90</a></dd>
+      </div>
+      <div>
+        <dt>Of eerst iets schrijven?</dt>
+        <dd><a href="{{r}}contact/">Stuur een projectaanvraag</a></dd>
+      </div>
+    </dl>
+  </div>
+
+  <form class="formulier afspraak" data-afspraak data-actie="{{formulier_actie}}" data-gesprek-url="{{r}}gesprek/" novalidate>
+    <input type="hidden" name="_blacklist" value="{{formulier_blacklist}}">
+    <noscript>
+      <p class="formulier-status is-fout">Voor de agenda is JavaScript nodig. Bel of sms naar <a href="tel:+31628351290">06 28 35 12 90</a>, of <a href="{{r}}contact/">stuur een aanvraag</a>.</p>
+    </noscript>
+
+    <div class="formulier-velden" data-velden>
+      <h2>Kies een moment</h2>
+      <p class="formulier-uitleg">Alle tijden zijn Nederlandse tijd.</p>
+
+      <fieldset class="veld">
+        <legend>Hoe wilt u praten?</legend>
+        <div class="keuzes">
+          <label class="keuze"><input type="radio" name="soort" value="video" checked><span>Videogesprek op deze site</span></label>
+          <label class="keuze"><input type="radio" name="soort" value="telefoon"><span>Ik word gebeld</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="veld agenda" data-agenda>
+        <legend>Dag</legend>
+        <div class="agenda-kop">
+          <p class="agenda-maand" data-maand aria-live="polite"></p>
+          <div class="agenda-blader">
+            <button type="button" class="knop knop-zacht knop-klein" data-vorige>Vorige maand</button>
+            <button type="button" class="knop knop-zacht knop-klein" data-volgende>Volgende maand</button>
+          </div>
+        </div>
+        <div class="agenda-weekdagen" aria-hidden="true"><span>ma</span><span>di</span><span>wo</span><span>do</span><span>vr</span><span>za</span><span>zo</span></div>
+        <div class="agenda-raster" data-dagen></div>
+        <p class="hint">De dagen met een rondje zijn vrij.</p>
+      </fieldset>
+
+      <fieldset class="veld" data-tijden-veld hidden>
+        <legend data-tijden-titel>Tijd</legend>
+        <div class="keuzes tijden" data-tijden></div>
+      </fieldset>
+      <p class="fout" id="fout-moment" hidden></p>
+
+      <div class="veld">
+        <label for="a-naam">Uw naam</label>
+        <input id="a-naam" name="naam" type="text" autocomplete="name" required aria-describedby="fout-a-naam">
+        <p class="fout" id="fout-a-naam" hidden></p>
+      </div>
+      <div class="veld">
+        <label for="a-email">Uw e-mailadres</label>
+        <input id="a-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="hint-a-email fout-a-email">
+        <p class="hint" id="hint-a-email">Hier krijgt u de bevestiging en de link naar het gesprek.</p>
+        <p class="fout" id="fout-a-email" hidden></p>
+      </div>
+      <div class="veld">
+        <label for="a-telefoon">Telefoonnummer <span class="optioneel" data-tel-optioneel>(mag leeg blijven)</span></label>
+        <input id="a-telefoon" name="telefoon" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="fout-a-telefoon">
+        <p class="fout" id="fout-a-telefoon" hidden></p>
+      </div>
+      <div class="veld">
+        <label for="a-onderwerp">Waar wilt u het over hebben? <span class="optioneel">(mag leeg blijven)</span></label>
+        <textarea id="a-onderwerp" name="onderwerp" rows="3"></textarea>
+      </div>
+      <div class="lokker" aria-hidden="true">
+        <label for="a-website">Laat dit veld leeg</label>
+        <input id="a-website" name="_honey" type="text" tabindex="-1" autocomplete="off">
+      </div>
+
+      <button class="knop knop-vol knop-breed" type="submit" data-verstuur>Vraag dit moment aan</button>
+      <p class="formulier-status" data-status role="status" aria-live="polite"></p>
+      <p class="klein">Uw gegevens gebruik ik alleen voor deze afspraak. Lees meer in de <a href="{{r}}privacy/">privacyverklaring</a>.</p>
+    </div>
+
+    <div class="bedankt" data-bedankt tabindex="-1" hidden>
+      <h2>Uw aanvraag is binnen.</h2>
+      <p class="bedankt-moment" data-samenvatting></p>
+      <p>Ik bevestig de afspraak per e-mail. Past dit moment mij toch niet, dan stel ik een ander voor.</p>
+      <div class="gesprek-link" data-link-blok hidden>
+        <p>Op het afgesproken moment opent u deze link:</p>
+        <p class="gesprek-adres"><a data-link href="#"></a></p>
+        <button type="button" class="knop knop-zacht knop-klein" data-kopieer>Link kopiëren</button>
+      </div>
+      <div class="knoppen">
+        <button type="button" class="knop knop-lijn" data-ics>Zet in uw agenda</button>
+      </div>
+    </div>
+  </form>
+
+  <div class="contact-extra">
+    <div class="tip">
+      <h2>Zo gaat het</h2>
+      <ol class="genummerd">
+        <li>U kiest een dag en tijd en vult uw naam en e-mailadres in.</li>
+        <li>Ik bevestig de afspraak per e-mail.</li>
+        <li>Op het afgesproken moment opent u de link naar het videogesprek, of ik bel u.</li>
+      </ol>
+    </div>
+    <div class="tip">
+      <h2>Over het videogesprek</h2>
+      <ul>
+        <li>Het gesprek loopt via deze site. U hoeft niets te installeren en geen account te maken.</li>
+        <li>Beeld en geluid zijn versleuteld en gaan zo direct mogelijk tussen u en mij. Er wordt niets opgenomen.</li>
+        <li>Het werkt in een recente versie van Chrome, Edge, Firefox en Safari, ook op uw telefoon.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script src="{{r}}assets/js/afspraak.js?v={{js_afspraak_v}}" defer></script>

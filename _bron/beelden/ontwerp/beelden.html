@@ -120,8 +120,9 @@
 
   /* 9 en 10 Relaties: lijntekeningen */
   #yfc { background: var(--zand); }
-  #bisdom { background: var(--nacht-3); }
-  #yfc svg, #bisdom svg { position: absolute; inset: 0; }
+  #bisdom, #ludovicus { background: var(--nacht-3); }
+  #boztoprak { background: var(--papier); }
+  #yfc svg, #bisdom svg, #ludovicus svg, #boztoprak svg { position: absolute; inset: 0; }
 
   /* 11 Kennismaking: agendakaart */
   #afspraak { background: var(--zand); padding: 150px 130px; }
@@ -372,6 +373,45 @@
     <path d="M440 760 H600 M600 760 H760 M440 880 H760" stroke-width="3" stroke-opacity=".45"/>
     <line x1="300" y1="1000" x2="900" y2="1000"/>
     <line x1="330" y1="1040" x2="870" y2="1040" stroke-opacity=".5"/>
+  </svg>
+</div>
+
+<!-- 10b -->
+<div class="vlak vierkant" id="ludovicus">
+  <!-- Schild met een lelie (het teken van Lodewijk IX), in lijnen -->
+  <svg width="1200" height="1200" viewBox="0 0 1200 1200" fill="none" stroke="#EFEDE8" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M330 240 H870 V610 Q870 900 600 1020 Q330 900 330 610 Z"/>
+    <path d="M362 272 H838 V608 Q838 876 600 984 Q362 876 362 608 Z" stroke-width="3" stroke-opacity=".35"/>
+    <path d="M600 330 C665 420 672 540 600 640 C528 540 535 420 600 330 Z"/>
+    <path d="M618 640 C650 560 735 560 760 486 C810 560 780 690 652 690"/>
+    <path d="M582 640 C550 560 465 560 440 486 C390 560 420 690 548 690"/>
+    <rect x="500" y="640" width="200" height="50" rx="10"/>
+    <path d="M600 690 C628 730 628 790 600 840 C572 790 572 730 600 690 Z"/>
+    <path d="M572 690 C520 696 492 744 512 800 C530 762 552 742 584 734"/>
+    <path d="M628 690 C680 696 708 744 688 800 C670 762 648 742 616 734"/>
+  </svg>
+</div>
+
+<!-- 10c -->
+<div class="vlak vierkant" id="boztoprak">
+  <!-- Netwerk van knopen in lagen, als teken voor kunstmatige intelligentie -->
+  <svg width="1200" height="1200" viewBox="0 0 1200 1200" fill="none" stroke="#121211" stroke-width="3" stroke-linecap="round">
+    <g stroke-opacity=".45">
+      <path d="M300 400 L600 300 M300 400 L600 500 M300 400 L600 700 M300 400 L600 900
+               M300 600 L600 300 M300 600 L600 500 M300 600 L600 700 M300 600 L600 900
+               M300 800 L600 300 M300 800 L600 500 M300 800 L600 700 M300 800 L600 900
+               M600 300 L900 500 M600 500 L900 500 M600 700 L900 500 M600 900 L900 500
+               M600 300 L900 700 M600 500 L900 700 M600 700 L900 700 M600 900 L900 700"/>
+    </g>
+    <path d="M300 600 L600 500 L900 700" stroke-width="7"/>
+    <g stroke-width="6" fill="#EFEDE8">
+      <circle cx="300" cy="400" r="42"/><circle cx="300" cy="800" r="42"/>
+      <circle cx="600" cy="300" r="42"/><circle cx="600" cy="700" r="42"/><circle cx="600" cy="900" r="42"/>
+      <circle cx="900" cy="500" r="42"/>
+    </g>
+    <g stroke-width="6" fill="#121211">
+      <circle cx="300" cy="600" r="42"/><circle cx="600" cy="500" r="42"/><circle cx="900" cy="700" r="42"/>
+    </g>
   </svg>
 </div>
 

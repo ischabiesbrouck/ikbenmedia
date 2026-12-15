@@ -1,0 +1,85 @@
+<!--meta
+{
+  "pad": "gesprek/",
+  "titel": "Videogesprek | IkBenMedia",
+  "omschrijving": "Beveiligd videogesprek met Ischa Biesbrouck van IkBenMedia, rechtstreeks in de browser.",
+  "noindex": true,
+  "geen_actiebalk": true,
+  "kruimels": [["Videogesprek", null]]
+}
+-->
+<div class="wrap gesprek" data-gesprek>
+  <noscript>
+    <p class="formulier-status is-fout">Voor het videogesprek is JavaScript nodig. Bel of sms naar <a href="tel:+31628351290">06 28 35 12 90</a>.</p>
+  </noscript>
+
+  <!-- Geen code: uitleg en code invullen -->
+  <section class="gesprek-stap" data-stap="start" hidden>
+    <h1>Videogesprek</h1>
+    <p class="dienst-intro">Heeft u een afspraak? Open dan de link uit uw e-mail. U kunt ook hieronder de code invullen.</p>
+    <form class="gesprek-code" data-code-form>
+      <div class="veld">
+        <label for="g-code">Code van het gesprek</label>
+        <input id="g-code" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="bijvoorbeeld abcd-efgh-jkmn" aria-describedby="fout-g-code">
+        <p class="fout" id="fout-g-code" hidden></p>
+      </div>
+      <button class="knop knop-vol" type="submit">Naar het gesprek</button>
+    </form>
+    <p class="klein">Nog geen afspraak? <a href="{{r}}afspraak/">Plan een gesprek</a>. Wilt u zelf een gesprek beginnen en de link delen? <button type="button" class="tekstknop" data-nieuw>Start een nieuw gesprek</button></p>
+  </section>
+
+  <!-- Voor het gesprek: camera en microfoon nakijken -->
+  <section class="gesprek-stap" data-stap="voor" hidden>
+    <h2 class="gesprek-titel">Klaar om te beginnen?</h2>
+    <div class="gesprek-voor">
+      <div class="scherm scherm-voor">
+        <video data-voorbeeld autoplay playsinline muted></video>
+        <p class="scherm-melding" data-voor-melding>Camera wordt gestart...</p>
+      </div>
+      <div class="gesprek-voor-tekst">
+        <p>Kijk of u goed in beeld bent. U kunt camera en microfoon ook uitzetten.</p>
+        <div class="knoppen knoppen-klein">
+          <button type="button" class="knop knop-zacht knop-klein" data-mic aria-pressed="true">Microfoon aan</button>
+          <button type="button" class="knop knop-zacht knop-klein" data-cam aria-pressed="true">Camera aan</button>
+        </div>
+        <button type="button" class="knop knop-vol knop-breed" data-deelnemen>Deelnemen aan het gesprek</button>
+        <ul class="gesprek-veilig">
+          <li>Beeld en geluid zijn versleuteld en gaan zo direct mogelijk tussen u en mij.</li>
+          <li>Er wordt niets opgenomen of bewaard.</li>
+          <li>Alleen wie de link heeft, kan het gesprek openen. Er kunnen twee mensen tegelijk in.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- In het gesprek -->
+  <section class="gesprek-stap" data-stap="in" hidden>
+    <h2 class="sr-only">Het gesprek</h2>
+    <p class="gesprek-status" data-status role="status" aria-live="polite">Verbinden...</p>
+    <div class="scherm scherm-groot">
+      <video data-ander autoplay playsinline></video>
+      <p class="scherm-melding" data-wacht>Wachten tot de ander binnenkomt. Deel de link als dat nog niet gebeurd is.</p>
+      <video class="scherm-zelf" data-zelf autoplay playsinline muted></video>
+    </div>
+    <div class="gesprek-knoppen">
+      <button type="button" class="knop knop-zacht" data-mic aria-pressed="true">Microfoon aan</button>
+      <button type="button" class="knop knop-zacht" data-cam aria-pressed="true">Camera aan</button>
+      <button type="button" class="knop knop-zacht" data-scherm hidden>Scherm delen</button>
+      <button type="button" class="knop knop-zacht" data-kopieer>Link kopiëren</button>
+      <button type="button" class="knop knop-vol" data-ophangen>Ophangen</button>
+    </div>
+  </section>
+
+  <!-- Na het gesprek -->
+  <section class="gesprek-stap" data-stap="klaar" hidden>
+    <h2 class="gesprek-titel">Het gesprek is beëindigd.</h2>
+    <p class="dienst-intro">Bedankt voor het gesprek. Was dit per ongeluk? Dan kunt u opnieuw deelnemen.</p>
+    <div class="knoppen">
+      <button type="button" class="knop knop-vol" data-opnieuw>Opnieuw deelnemen</button>
+      <a class="pijllink" href="{{r}}">Naar de homepage</a>
+    </div>
+  </section>
+</div>
+
+<script src="{{r}}assets/js/peerjs.min.js?v={{js_peerjs_v}}" defer></script>
+<script src="{{r}}assets/js/gesprek.js?v={{js_gesprek_v}}" defer></script>

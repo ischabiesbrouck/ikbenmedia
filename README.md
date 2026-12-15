@@ -25,16 +25,36 @@ Commit en push daarna naar `main`; GitHub Pages zet de site vanzelf online.
 3. Gebruik de foto in een pagina met `<beeld naam="..." alt="Wat er op de foto staat" sizes="...">`.
    `bouw.py` maakt daar een `<picture>` van.
 
-De beelden van de diensten, de banden (`beeld-*`) en de tekeningen bij Youth for Christ en het
-bisdom zijn eigen ontwerp, in de huisstijl en met eigen werk. De bron is
+De beelden van de diensten, de banden (`beeld-*`) en de vier tekeningen bij "Met wie ik werk"
+(`relatie-*`) zijn eigen ontwerp, in de huisstijl en met eigen werk. De bron is
 `_bron/beelden/ontwerp/beelden.html`: elk vlak daarin wordt als PNG vastgelegd en daarna als WebP in
 `_bron/beelden/` gezet. Het websitebeeld gebruikt schermafbeeldingen van deze site
 (`ontwerp/site-*.png`, niet in git); maak die opnieuw als de site er anders uitziet.
 
 Alleen de foto van de Grote Markt (`sfeer-markt`) komt van Unsplash, met de gratis Unsplash-licentie
 (ook commercieel gebruik, naamsvermelding niet verplicht). De bronpagina staat in
-`_bron/beelden/bronnen.json`. Het werk, het portret, het wapen van Ludovicus IX en het portret van
-BoztoprakSolutions zijn eigen beeld.
+`_bron/beelden/bronnen.json`. Het werk en het portret zijn eigen beeld.
+
+## Agenda en afspraken
+
+Bezoekers plannen een gesprek op `/afspraak/`. Welke tijden vrij zijn, staat in `_bron/agenda.json`:
+
+- `tijden`: per weekdag de blokken waarin u beschikbaar bent, bijvoorbeeld `"09:30-12:00"`. Een lege lijst is een vrije dag.
+- `duur_minuten`: hoe lang een gesprek duurt (ook de afstand tussen de tijden).
+- `dagen_vooruit` en `uren_vooraf`: hoe ver vooruit men kan plannen, en hoeveel uur van tevoren op zijn vroegst.
+- `vrije_dagen`: losse dagen dat u er niet bent, als `"2026-12-24"`.
+- `bezet`: momenten die al zijn vergeven, als `"2026-12-16 14:00"`. In elke aanvraag staat precies deze regel.
+
+Een aanvraag komt via FormSubmit in uw mail. Bevestig de afspraak per mail, zet het moment bij `bezet`,
+draai `python bouw.py` en publiceer. Tot dan kan iemand anders hetzelfde moment nog aanvragen.
+
+## Videogesprek
+
+`/gesprek/#code` is een versleuteld videogesprek voor twee personen, rechtstreeks tussen de browsers
+(WebRTC). Bij elke afspraak maakt de site een nieuwe, willekeurige code; de link staat in de aanvraag en
+in de bevestiging aan de bezoeker. U kunt ook zelf op `/gesprek/` een nieuw gesprek starten en de link delen.
+Om elkaar te vinden gebruiken de browsers de gratis openbare server van PeerJS (`assets/js/peerjs.min.js`,
+versie 1.5.5, MIT-licentie). Er wordt niets opgenomen.
 
 ## Eigen domein koppelen
 

@@ -16,7 +16,7 @@ BRON = MAP / "_bron" / "beelden"
 DOEL = MAP / "assets" / "img"
 
 # naam: (bronbestand, verhouding b/h of None, breedtes[, (focus x, focus y)])
-# dienst-*, beeld-*, relatie-yfc en relatie-bisdom zijn eigen ontwerp: de bron is
+# dienst-*, beeld-* en relatie-* zijn eigen ontwerp: de bron is
 # _bron/beelden/ontwerp/beelden.html. Alleen sfeer-markt komt van Unsplash
 # (gratis licentie); de bronpagina staat in _bron/beelden/bronnen.json.
 BEELDEN = {
@@ -30,9 +30,9 @@ BEELDEN = {
     "dienst-social": ("dienst-social.webp", 4 / 5, [480, 800]),
     "dienst-drukwerk": ("dienst-drukwerk.webp", 4 / 5, [480, 800]),
     "dienst-meer": ("dienst-meer.webp", 4 / 5, [480, 800]),
-    "relatie-ludovicus": ("relatie-ludovicus.webp", 1, [400]),
+    "relatie-ludovicus": ("relatie-ludovicus.webp", 1, [480, 800]),
     "relatie-yfc": ("relatie-yfc.webp", 1, [480, 800]),
-    "relatie-boztoprak": ("relatie-boztoprak-400.webp", 1, [400]),
+    "relatie-boztoprak": ("relatie-boztoprak.webp", 1, [480, 800]),
     "relatie-bisdom": ("relatie-bisdom.webp", 1, [480, 800]),
     "sfeer-markt": ("sfeer-markt.webp", 21 / 9, [800, 1400, 2000], (.5, .5)),
     "beeld-letters": ("beeld-letters.webp", 21 / 9, [800, 1400, 2000]),

@@ -72,7 +72,8 @@
  },
  "relatie-ludovicus": {
   "breedtes": [
-   400
+   480,
+   800
   ],
   "verhouding": 1.0
  },
@@ -85,7 +86,8 @@
  },
  "relatie-boztoprak": {
   "breedtes": [
-   400
+   480,
+   800
   ],
   "verhouding": 1.0
  },
